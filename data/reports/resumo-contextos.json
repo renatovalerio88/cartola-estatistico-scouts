@@ -1,9 +1,9 @@
 {
-  "gerado_em": "2026-11-23T22:18:06.852055+00:00",
+  "gerado_em": "2026-11-30T23:46:00.007526+00:00",
   "objetivo": "Resumo compacto e auditável das ablations de contexto; previsões linha a linha permanecem nos relatórios científicos originais.",
   "contextos": {
     "participacao_enriquecida": {
-      "gerado_em": "2026-11-23T22:13:55.822435+00:00",
+      "gerado_em": "2026-11-30T23:40:31.157715+00:00",
       "status": "APROVADA",
       "decisao": "NAO_APROVAR_FEATURES_PARTICIPACAO_ENRIQUECIDAS",
       "protocolo": "Ablation walk-forward estrita. Para cada rodada R e posição, o mesmo classificador é treinado exclusivamente em rodadas < R. BASE e ENRIQUECIDO diferem apenas pelas cinco novas features históricas de participação. Nenhuma informação da rodada R entra nas features.",
@@ -12,60 +12,60 @@
       "regra_gate": "Aprovar pacote somente se pelo menos 3/4 modelos tiverem Brier menor, AUC não pior que -0.005 e bootstrap por rodada >=95% de probabilidade favorável.",
       "por_modelo": {
         "catboost": {
-          "n": 7600,
+          "n": 8100,
           "bootstrap_por_rodada": {
-            "delta_brier_enriquecido_menos_base": -2.037e-05,
+            "delta_brier_enriquecido_menos_base": -1.808e-05,
             "ic95": [
-              -9.728e-05,
-              6.037e-05
+              -8.958e-05,
+              5.741e-05
             ],
-            "probabilidade_enriquecido_melhor": 0.6926,
-            "rodadas_ganhas": 14,
-            "rodadas_perdidas": 12,
+            "probabilidade_enriquecido_melhor": 0.6909,
+            "rodadas_ganhas": 15,
+            "rodadas_perdidas": 13,
             "empates": 0
           },
           "gate_individual": "REPROVADO"
         },
         "extra_trees": {
-          "n": 7600,
+          "n": 8100,
           "bootstrap_por_rodada": {
-            "delta_brier_enriquecido_menos_base": -4.04e-06,
+            "delta_brier_enriquecido_menos_base": -4.71e-06,
             "ic95": [
-              -1.358e-05,
-              6.75e-06
+              -1.347e-05,
+              5.22e-06
             ],
-            "probabilidade_enriquecido_melhor": 0.7926,
-            "rodadas_ganhas": 16,
+            "probabilidade_enriquecido_melhor": 0.842,
+            "rodadas_ganhas": 18,
             "rodadas_perdidas": 10,
             "empates": 0
           },
           "gate_individual": "REPROVADO"
         },
         "hist_gb": {
-          "n": 7600,
+          "n": 8100,
           "bootstrap_por_rodada": {
-            "delta_brier_enriquecido_menos_base": 2.492e-05,
+            "delta_brier_enriquecido_menos_base": 2.311e-05,
             "ic95": [
-              -2.051e-05,
-              8.702e-05
+              -2.025e-05,
+              8.122e-05
             ],
-            "probabilidade_enriquecido_melhor": 0.1849,
-            "rodadas_ganhas": 7,
-            "rodadas_perdidas": 9,
+            "probabilidade_enriquecido_melhor": 0.1798,
+            "rodadas_ganhas": 8,
+            "rodadas_perdidas": 10,
             "empates": 10
           },
           "gate_individual": "REPROVADO"
         },
         "logistic": {
-          "n": 7600,
+          "n": 8100,
           "bootstrap_por_rodada": {
-            "delta_brier_enriquecido_menos_base": 0.00031393,
+            "delta_brier_enriquecido_menos_base": 0.00029086,
             "ic95": [
-              -1.219e-05,
-              0.00073271
+              -1.154e-05,
+              0.00067848
             ],
-            "probabilidade_enriquecido_melhor": 0.0403,
-            "rodadas_ganhas": 10,
+            "probabilidade_enriquecido_melhor": 0.0385,
+            "rodadas_ganhas": 12,
             "rodadas_perdidas": 16,
             "empates": 0
           },
@@ -74,39 +74,39 @@
       },
       "por_posicao": {
         "ATA": {
-          "n": 8528,
-          "brier_base": 0.00289346,
-          "brier_enriquecido": 0.00288002,
-          "delta_brier": -1.344e-05
+          "n": 9076,
+          "brier_base": 0.00315743,
+          "brier_enriquecido": 0.00314451,
+          "delta_brier": -1.292e-05
         },
         "GOL": {
-          "n": 1936,
-          "brier_base": 0.00679421,
-          "brier_enriquecido": 0.00756162,
-          "delta_brier": 0.00076741
+          "n": 2060,
+          "brier_base": 0.00639209,
+          "brier_enriquecido": 0.00711278,
+          "delta_brier": 0.00072069
         },
         "LAT": {
-          "n": 4920,
-          "brier_base": 0.00178678,
-          "brier_enriquecido": 0.00179093,
-          "delta_brier": 4.15e-06
+          "n": 5280,
+          "brier_base": 0.00167282,
+          "brier_enriquecido": 0.00167611,
+          "delta_brier": 3.29e-06
         },
         "MEI": {
-          "n": 10368,
-          "brier_base": 0.00086857,
-          "brier_enriquecido": 0.00086688,
-          "delta_brier": -1.69e-06
+          "n": 11024,
+          "brier_base": 0.00082298,
+          "brier_enriquecido": 0.00082136,
+          "delta_brier": -1.62e-06
         },
         "ZAG": {
-          "n": 4648,
-          "brier_base": 0.00800801,
-          "brier_enriquecido": 0.00818868,
-          "delta_brier": 0.00018067
+          "n": 4960,
+          "brier_base": 0.00751908,
+          "brier_enriquecido": 0.00768896,
+          "delta_brier": 0.00016988
         }
       }
     },
     "descanso_brasileirao": {
-      "gerado_em": "2026-11-23T22:15:08.187050+00:00",
+      "gerado_em": "2026-11-30T23:42:11.404952+00:00",
       "status": "APROVADA",
       "decisao": "NAO_PROMOVER_DESCANSO_BRASILEIRAO",
       "escopo": "Screening científico de descanso entre jogos do próprio Brasileirão. NÃO representa ainda desgaste de Libertadores, Sul-Americana ou Copa do Brasil.",
@@ -122,105 +122,105 @@
       ],
       "por_modelo": {
         "catboost": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 2.87289782,
-            "rmse": 4.06354815,
-            "bias": -0.92423742
+            "mae": 2.88265443,
+            "rmse": 4.07391034,
+            "bias": -0.91924934
           },
           "descanso": {
-            "mae": 2.87166291,
-            "rmse": 4.06251638,
-            "bias": -0.93412416
+            "mae": 2.88095415,
+            "rmse": 4.0729713,
+            "bias": -0.92986873
           },
-          "delta_mae": -0.00123491,
+          "delta_mae": -0.00170028,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_descanso_menos_base": -0.00062423,
+            "n_rodadas": 28,
+            "delta_mae_descanso_menos_base": -0.00125045,
             "ic95": [
-              -0.00823624,
-              0.00708102
+              -0.00824646,
+              0.00602751
             ],
-            "probabilidade_descanso_melhor": 0.5633,
-            "rodadas_ganhas": 14,
+            "probabilidade_descanso_melhor": 0.6365,
+            "rodadas_ganhas": 16,
             "rodadas_perdidas": 12
           },
           "gate_individual": "REPROVADO"
         },
         "extra_trees": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 3.05020478,
-            "rmse": 3.99310752,
-            "bias": 0.09267533
+            "mae": 3.05792442,
+            "rmse": 4.00385732,
+            "bias": 0.09493021
           },
           "descanso": {
-            "mae": 3.05570582,
-            "rmse": 3.99522498,
-            "bias": 0.10951255
+            "mae": 3.06369231,
+            "rmse": 4.00776051,
+            "bias": 0.10944569
           },
-          "delta_mae": 0.00550104,
+          "delta_mae": 0.0057679,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_descanso_menos_base": 0.00626184,
+            "n_rodadas": 28,
+            "delta_mae_descanso_menos_base": 0.00665347,
             "ic95": [
-              -0.00884632,
-              0.0224401
+              -0.00767747,
+              0.02173039
             ],
-            "probabilidade_descanso_melhor": 0.214,
-            "rodadas_ganhas": 14,
-            "rodadas_perdidas": 12
+            "probabilidade_descanso_melhor": 0.1937,
+            "rodadas_ganhas": 15,
+            "rodadas_perdidas": 13
           },
           "gate_individual": "REPROVADO"
         },
         "hist_gb": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 3.1517497,
-            "rmse": 4.15939123,
-            "bias": 0.07843301
+            "mae": 3.15617611,
+            "rmse": 4.16278021,
+            "bias": 0.07700923
           },
           "descanso": {
-            "mae": 3.15367582,
-            "rmse": 4.15407324,
-            "bias": 0.11030704
+            "mae": 3.1561352,
+            "rmse": 4.15900978,
+            "bias": 0.10276267
           },
-          "delta_mae": 0.00192611,
+          "delta_mae": -4.091e-05,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_descanso_menos_base": 0.004807,
+            "n_rodadas": 28,
+            "delta_mae_descanso_menos_base": 0.00268118,
             "ic95": [
-              -0.01928749,
-              0.03304272
+              -0.02040982,
+              0.02857994
             ],
-            "probabilidade_descanso_melhor": 0.3699,
-            "rodadas_ganhas": 14,
-            "rodadas_perdidas": 12
+            "probabilidade_descanso_melhor": 0.4413,
+            "rodadas_ganhas": 15,
+            "rodadas_perdidas": 13
           },
           "gate_individual": "REPROVADO"
         },
         "ridge": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 2.99455447,
-            "rmse": 3.99550448,
-            "bias": -0.06979854
+            "mae": 3.00150534,
+            "rmse": 3.9999844,
+            "bias": -0.05346433
           },
           "descanso": {
-            "mae": 3.0128325,
-            "rmse": 4.02263773,
-            "bias": -0.03312145
+            "mae": 3.0182414,
+            "rmse": 4.02707267,
+            "bias": -0.02339397
           },
-          "delta_mae": 0.01827803,
+          "delta_mae": 0.01673606,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_descanso_menos_base": 0.01814143,
+            "n_rodadas": 28,
+            "delta_mae_descanso_menos_base": 0.01641154,
             "ic95": [
-              0.00579639,
-              0.030824
+              0.00465496,
+              0.02855227
             ],
-            "probabilidade_descanso_melhor": 0.0018,
-            "rodadas_ganhas": 7,
+            "probabilidade_descanso_melhor": 0.0025,
+            "rodadas_ganhas": 9,
             "rodadas_perdidas": 19
           },
           "gate_individual": "REPROVADO"
@@ -228,39 +228,39 @@
       },
       "por_posicao": {
         "ATA": {
-          "n": 8528,
-          "mae_base": 3.24245459,
-          "mae_descanso": 3.24639557,
-          "delta_mae": 0.00394098
+          "n": 9076,
+          "mae_base": 3.24568026,
+          "mae_descanso": 3.2495571,
+          "delta_mae": 0.00387684
         },
         "GOL": {
-          "n": 1936,
-          "mae_base": 3.49148624,
-          "mae_descanso": 3.48588928,
-          "delta_mae": -0.00559696
+          "n": 2060,
+          "mae_base": 3.49781546,
+          "mae_descanso": 3.4929495,
+          "delta_mae": -0.00486596
         },
         "LAT": {
-          "n": 4920,
-          "mae_base": 3.28867069,
-          "mae_descanso": 3.3046695,
-          "delta_mae": 0.01599881
+          "n": 5280,
+          "mae_base": 3.30537678,
+          "mae_descanso": 3.31880246,
+          "delta_mae": 0.01342568
         },
         "MEI": {
-          "n": 10368,
-          "mae_base": 2.6661203,
-          "mae_descanso": 2.67253679,
-          "delta_mae": 0.00641649
+          "n": 11024,
+          "mae_base": 2.66754781,
+          "mae_descanso": 2.67399542,
+          "delta_mae": 0.0064476
         },
         "ZAG": {
-          "n": 4648,
-          "mae_base": 2.90312528,
-          "mae_descanso": 2.9069895,
-          "delta_mae": 0.00386423
+          "n": 4960,
+          "mae_base": 2.91797944,
+          "mae_descanso": 2.91819115,
+          "delta_mae": 0.00021171
         }
       }
     },
     "calendario_externo": {
-      "gerado_em": "2026-11-23T22:15:38.283806+00:00",
+      "gerado_em": "2026-11-30T23:42:41.049745+00:00",
       "status": "BLOQUEADA_FONTE",
       "decisao": "NAO_AVALIAR_CALENDARIO_EXTERNO_SEM_COBERTURA",
       "escopo": "Ablation isolada do congestionamento causado por Libertadores, Sul-Americana e Copa do Brasil.",
@@ -272,7 +272,7 @@
       "por_posicao": {}
     },
     "mudanca_tecnico": {
-      "gerado_em": "2026-11-23T22:16:51.947265+00:00",
+      "gerado_em": "2026-11-30T23:44:19.435565+00:00",
       "status": "APROVADA",
       "decisao": "NAO_PROMOVER_MUDANCA_TECNICO",
       "escopo": "Screening científico isolado do efeito de mudança de técnico durante o Brasileirão 2026.",
@@ -306,145 +306,145 @@
       ],
       "por_modelo": {
         "catboost": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 2.87289782,
-            "rmse": 4.06354815,
-            "bias": -0.92423742
+            "mae": 2.88265443,
+            "rmse": 4.07391034,
+            "bias": -0.91924934
           },
           "mudanca_tecnico": {
-            "mae": 2.87490647,
-            "rmse": 4.06334355,
-            "bias": -0.90750111
+            "mae": 2.88389526,
+            "rmse": 4.07390064,
+            "bias": -0.90467835
           },
-          "delta_mae": 0.00200864,
+          "delta_mae": 0.00124083,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_tecnico_menos_base": 0.00190446,
+            "n_rodadas": 28,
+            "delta_mae_tecnico_menos_base": 0.00113772,
             "ic95": [
-              -0.00539756,
-              0.00988227
+              -0.00588577,
+              0.00860749
             ],
-            "probabilidade_tecnico_melhor": 0.3209,
-            "rodadas_ganhas": 13,
-            "rodadas_perdidas": 13
+            "probabilidade_tecnico_melhor": 0.3906,
+            "rodadas_ganhas": 14,
+            "rodadas_perdidas": 14
           },
           "gate_individual": "REPROVADO"
         },
         "extra_trees": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 3.05020478,
-            "rmse": 3.99310752,
-            "bias": 0.09267533
+            "mae": 3.05792442,
+            "rmse": 4.00385732,
+            "bias": 0.09493021
           },
           "mudanca_tecnico": {
-            "mae": 3.04717258,
-            "rmse": 3.99239208,
-            "bias": 0.1062419
+            "mae": 3.05435795,
+            "rmse": 4.00281556,
+            "bias": 0.10832521
           },
-          "delta_mae": -0.0030322,
+          "delta_mae": -0.00356647,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_tecnico_menos_base": -0.00391591,
+            "n_rodadas": 28,
+            "delta_mae_tecnico_menos_base": -0.00450054,
             "ic95": [
-              -0.01184285,
-              0.00378448
+              -0.01211228,
+              0.00264731
             ],
-            "probabilidade_tecnico_melhor": 0.8346,
-            "rodadas_ganhas": 15,
+            "probabilidade_tecnico_melhor": 0.8934,
+            "rodadas_ganhas": 17,
             "rodadas_perdidas": 11
           },
           "gate_individual": "REPROVADO"
         },
         "hist_gb": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 3.1517497,
-            "rmse": 4.15939123,
-            "bias": 0.07843301
+            "mae": 3.15617611,
+            "rmse": 4.16278021,
+            "bias": 0.07700923
           },
           "mudanca_tecnico": {
-            "mae": 3.15944694,
-            "rmse": 4.16518499,
-            "bias": 0.09671968
+            "mae": 3.16306856,
+            "rmse": 4.16871418,
+            "bias": 0.09033975
           },
-          "delta_mae": 0.00769723,
+          "delta_mae": 0.00689245,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_tecnico_menos_base": 0.00759882,
+            "n_rodadas": 28,
+            "delta_mae_tecnico_menos_base": 0.00718807,
             "ic95": [
-              -0.00841354,
-              0.02375069
+              -0.00834425,
+              0.02311803
             ],
-            "probabilidade_tecnico_melhor": 0.1793,
-            "rodadas_ganhas": 12,
-            "rodadas_perdidas": 14
+            "probabilidade_tecnico_melhor": 0.1889,
+            "rodadas_ganhas": 13,
+            "rodadas_perdidas": 15
           },
           "gate_individual": "REPROVADO"
         },
         "ridge": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 2.99455447,
-            "rmse": 3.99550448,
-            "bias": -0.06979854
+            "mae": 3.00150534,
+            "rmse": 3.9999844,
+            "bias": -0.05346433
           },
           "mudanca_tecnico": {
-            "mae": 3.00752063,
-            "rmse": 3.9958349,
-            "bias": -0.05231596
+            "mae": 3.01381903,
+            "rmse": 4.00076849,
+            "bias": -0.03775528
           },
-          "delta_mae": 0.01296616,
+          "delta_mae": 0.01231369,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_tecnico_menos_base": 0.01174233,
+            "n_rodadas": 28,
+            "delta_mae_tecnico_menos_base": 0.01104349,
             "ic95": [
-              -0.00284425,
-              0.02931837
+              -0.00238599,
+              0.02741409
             ],
-            "probabilidade_tecnico_melhor": 0.0644,
-            "rodadas_ganhas": 10,
-            "rodadas_perdidas": 16
+            "probabilidade_tecnico_melhor": 0.0609,
+            "rodadas_ganhas": 11,
+            "rodadas_perdidas": 17
           },
           "gate_individual": "REPROVADO"
         }
       },
       "por_posicao": {
         "ATA": {
-          "n": 8528,
-          "mae_base": 3.24245459,
-          "mae_mudanca_tecnico": 3.24918488,
-          "delta_mae": 0.00673028
+          "n": 9076,
+          "mae_base": 3.24568026,
+          "mae_mudanca_tecnico": 3.25188683,
+          "delta_mae": 0.00620657
         },
         "GOL": {
-          "n": 1936,
-          "mae_base": 3.49148624,
-          "mae_mudanca_tecnico": 3.51836341,
-          "delta_mae": 0.02687717
+          "n": 2060,
+          "mae_base": 3.49781546,
+          "mae_mudanca_tecnico": 3.52180456,
+          "delta_mae": 0.02398911
         },
         "LAT": {
-          "n": 4920,
-          "mae_base": 3.28867069,
-          "mae_mudanca_tecnico": 3.30563501,
-          "delta_mae": 0.01696431
+          "n": 5280,
+          "mae_base": 3.30537678,
+          "mae_mudanca_tecnico": 3.32187191,
+          "delta_mae": 0.01649513
         },
         "MEI": {
-          "n": 10368,
-          "mae_base": 2.6661203,
-          "mae_mudanca_tecnico": 2.65926566,
-          "delta_mae": -0.00685463
+          "n": 11024,
+          "mae_base": 2.66754781,
+          "mae_mudanca_tecnico": 2.66046712,
+          "delta_mae": -0.0070807
         },
         "ZAG": {
-          "n": 4648,
-          "mae_base": 2.90312528,
-          "mae_mudanca_tecnico": 2.90902828,
-          "delta_mae": 0.00590301
+          "n": 4960,
+          "mae_base": 2.91797944,
+          "mae_mudanca_tecnico": 2.92240423,
+          "delta_mae": 0.00442478
         }
       }
     },
     "horario_partida": {
-      "gerado_em": "2026-11-23T22:18:06.443798+00:00",
+      "gerado_em": "2026-11-30T23:45:59.628089+00:00",
       "status": "APROVADA",
       "decisao": "NAO_PROMOVER_HORARIO",
       "escopo": "Screening científico isolado do horário e dia da semana da partida no Brasileirão 2026.",
@@ -464,105 +464,105 @@
       ],
       "por_modelo": {
         "catboost": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 2.87289782,
-            "rmse": 4.06354815,
-            "bias": -0.92423742
+            "mae": 2.88265443,
+            "rmse": 4.07391034,
+            "bias": -0.91924934
           },
           "horario": {
-            "mae": 2.87051237,
-            "rmse": 4.06749903,
-            "bias": -0.93878874
+            "mae": 2.87998888,
+            "rmse": 4.07819678,
+            "bias": -0.93605395
           },
-          "delta_mae": -0.00238545,
+          "delta_mae": -0.00266555,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_horario_menos_base": -0.0026522,
+            "n_rodadas": 28,
+            "delta_mae_horario_menos_base": -0.00271193,
             "ic95": [
-              -0.01538233,
-              0.01028611
+              -0.01502665,
+              0.00964962
             ],
-            "probabilidade_horario_melhor": 0.6577,
-            "rodadas_ganhas": 14,
-            "rodadas_perdidas": 12
+            "probabilidade_horario_melhor": 0.6658,
+            "rodadas_ganhas": 15,
+            "rodadas_perdidas": 13
           },
           "gate_individual": "REPROVADO"
         },
         "extra_trees": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 3.05020478,
-            "rmse": 3.99310752,
-            "bias": 0.09267533
+            "mae": 3.05792442,
+            "rmse": 4.00385732,
+            "bias": 0.09493021
           },
           "horario": {
-            "mae": 3.04682555,
-            "rmse": 3.99294236,
-            "bias": 0.08207048
+            "mae": 3.05405632,
+            "rmse": 4.00265311,
+            "bias": 0.08779358
           },
-          "delta_mae": -0.00337923,
+          "delta_mae": -0.0038681,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_horario_menos_base": -0.003454,
+            "n_rodadas": 28,
+            "delta_mae_horario_menos_base": -0.00396058,
             "ic95": [
-              -0.01807193,
-              0.01170006
+              -0.01773668,
+              0.01017298
             ],
-            "probabilidade_horario_melhor": 0.6799,
-            "rodadas_ganhas": 13,
+            "probabilidade_horario_melhor": 0.7094,
+            "rodadas_ganhas": 15,
             "rodadas_perdidas": 13
           },
           "gate_individual": "REPROVADO"
         },
         "hist_gb": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 3.1517497,
-            "rmse": 4.15939123,
-            "bias": 0.07843301
+            "mae": 3.15617611,
+            "rmse": 4.16278021,
+            "bias": 0.07700923
           },
           "horario": {
-            "mae": 3.14777652,
-            "rmse": 4.15451862,
-            "bias": 0.09175136
+            "mae": 3.15095414,
+            "rmse": 4.15714035,
+            "bias": 0.09259015
           },
-          "delta_mae": -0.00397318,
+          "delta_mae": -0.00522197,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_horario_menos_base": -0.00294498,
+            "n_rodadas": 28,
+            "delta_mae_horario_menos_base": -0.00443617,
             "ic95": [
-              -0.02445933,
-              0.01923097
+              -0.0240047,
+              0.01584556
             ],
-            "probabilidade_horario_melhor": 0.5983,
-            "rodadas_ganhas": 13,
+            "probabilidade_horario_melhor": 0.6751,
+            "rodadas_ganhas": 15,
             "rodadas_perdidas": 13
           },
           "gate_individual": "REPROVADO"
         },
         "ridge": {
-          "n": 7600,
+          "n": 8100,
           "base": {
-            "mae": 2.99455447,
-            "rmse": 3.99550448,
-            "bias": -0.06979854
+            "mae": 3.00150534,
+            "rmse": 3.9999844,
+            "bias": -0.05346433
           },
           "horario": {
-            "mae": 3.00844578,
-            "rmse": 4.00495173,
-            "bias": -0.04000668
+            "mae": 3.01405,
+            "rmse": 4.008013,
+            "bias": -0.02843912
           },
-          "delta_mae": 0.01389131,
+          "delta_mae": 0.01254466,
           "bootstrap_por_rodada": {
-            "n_rodadas": 26,
-            "delta_mae_horario_menos_base": 0.01481715,
+            "n_rodadas": 28,
+            "delta_mae_horario_menos_base": 0.01316773,
             "ic95": [
-              0.00505135,
-              0.02506242
+              0.00378429,
+              0.02301541
             ],
-            "probabilidade_horario_melhor": 0.0014,
-            "rodadas_ganhas": 7,
+            "probabilidade_horario_melhor": 0.0031,
+            "rodadas_ganhas": 9,
             "rodadas_perdidas": 19
           },
           "gate_individual": "REPROVADO"
@@ -570,34 +570,34 @@
       },
       "por_posicao": {
         "ATA": {
-          "n": 8528,
-          "mae_base": 3.24245459,
-          "mae_horario": 3.25976616,
-          "delta_mae": 0.01731157
+          "n": 9076,
+          "mae_base": 3.24568026,
+          "mae_horario": 3.26255942,
+          "delta_mae": 0.01687916
         },
         "GOL": {
-          "n": 1936,
-          "mae_base": 3.49148624,
-          "mae_horario": 3.49667658,
-          "delta_mae": 0.00519034
+          "n": 2060,
+          "mae_base": 3.49781546,
+          "mae_horario": 3.50312884,
+          "delta_mae": 0.00531338
         },
         "LAT": {
-          "n": 4920,
-          "mae_base": 3.28867069,
-          "mae_horario": 3.26395249,
-          "delta_mae": -0.0247182
+          "n": 5280,
+          "mae_base": 3.30537678,
+          "mae_horario": 3.27740567,
+          "delta_mae": -0.0279711
         },
         "MEI": {
-          "n": 10368,
-          "mae_base": 2.6661203,
-          "mae_horario": 2.66939386,
-          "delta_mae": 0.00327357
+          "n": 11024,
+          "mae_base": 2.66754781,
+          "mae_horario": 2.67219541,
+          "delta_mae": 0.00464759
         },
         "ZAG": {
-          "n": 4648,
-          "mae_base": 2.90312528,
-          "mae_horario": 2.89485458,
-          "delta_mae": -0.00827069
+          "n": 4960,
+          "mae_base": 2.91797944,
+          "mae_horario": 2.90562115,
+          "delta_mae": -0.01235829
         }
       }
     }

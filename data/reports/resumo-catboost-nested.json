@@ -1,6 +1,6 @@
 {
   "protocolo": "nested walk-forward estrito: para prever R, outer train usa somente rodadas < R; a escolha CatBoost vs baselines/modelos core usa apenas inner validation em rodadas < R; nenhum resultado de R entra na seleção, treino ou hiperparametros",
-  "linhas": 7600,
+  "linhas": 8100,
   "rodadas": [
     10,
     11,
@@ -27,102 +27,104 @@
     32,
     33,
     34,
-    35
+    35,
+    36,
+    37
   ],
   "geral": {
     "v3s_catboost_nested": {
-      "n": 7600,
-      "mae": 3.058584,
-      "rmse": 4.552512,
-      "bias": -2.079553
+      "n": 8100,
+      "mae": 3.067483,
+      "rmse": 4.565954,
+      "bias": -2.089427
     },
     "v3s_nested_core": {
-      "n": 7600,
-      "mae": 3.089317,
-      "rmse": 4.154554,
-      "bias": 0.002734
+      "n": 8100,
+      "mae": 3.096948,
+      "rmse": 4.164941,
+      "bias": 0.006229
     },
     "v3h_atual": {
-      "n": 7600,
-      "mae": 3.028539,
-      "rmse": 4.000554,
-      "bias": 0.082511
+      "n": 8100,
+      "mae": 3.033934,
+      "rmse": 4.008797,
+      "bias": 0.082571
     },
     "rf_lab": {
-      "n": 7600,
-      "mae": 3.062282,
-      "rmse": 4.004047,
-      "bias": 0.162287
+      "n": 8100,
+      "mae": 3.066688,
+      "rmse": 4.010965,
+      "bias": 0.158913
     }
   },
   "delta_vs_v3h": {
-    "mae": 0.030045,
-    "rmse": 0.551958
+    "mae": 0.033549,
+    "rmse": 0.557157
   },
   "bootstrap_vs_core": {
-    "diferenca_mae_challenger_menos_baseline": -0.026573,
+    "diferenca_mae_challenger_menos_baseline": -0.025375,
     "ic95": [
-      -0.096174,
-      0.035919
+      -0.086594,
+      0.034296
     ],
-    "probabilidade_challenger_melhor": 0.7816,
-    "rodadas_ganhas": 14,
+    "probabilidade_challenger_melhor": 0.7778,
+    "rodadas_ganhas": 16,
     "rodadas_perdidas": 12
   },
   "bootstrap_vs_v3h": {
-    "diferenca_mae_challenger_menos_baseline": 0.033909,
+    "diferenca_mae_challenger_menos_baseline": 0.038095,
     "ic95": [
-      -0.027621,
-      0.089071
+      -0.016269,
+      0.090031
     ],
-    "probabilidade_challenger_melhor": 0.1318,
+    "probabilidade_challenger_melhor": 0.0824,
     "rodadas_ganhas": 10,
-    "rodadas_perdidas": 16
+    "rodadas_perdidas": 18
   },
   "selecoes_modelos": {
-    "catboost": 2039,
-    "media3": 215,
-    "poisson": 92,
-    "ewma": 57,
-    "ridge": 28,
-    "hist_gradient_boosting": 23,
-    "extra_trees": 16
+    "catboost": 2194,
+    "media3": 233,
+    "poisson": 97,
+    "ewma": 61,
+    "ridge": 30,
+    "hist_gradient_boosting": 28,
+    "extra_trees": 17
   },
   "por_posicao": {
     "ATA": {
-      "catboost_mae": 3.323929,
-      "catboost_rmse": 5.331832,
-      "catboost_bias": -2.869029,
-      "v3h_mae": 3.308232,
-      "delta_mae_catboost_menos_v3h": 0.015697
+      "catboost_mae": 3.348177,
+      "catboost_rmse": 5.353662,
+      "catboost_bias": -2.890856,
+      "v3h_mae": 3.305343,
+      "delta_mae_catboost_menos_v3h": 0.042834
     },
     "GOL": {
-      "catboost_mae": 3.411658,
-      "catboost_rmse": 4.291851,
-      "catboost_bias": -0.912712,
-      "v3h_mae": 3.412921,
-      "delta_mae_catboost_menos_v3h": -0.001263
+      "catboost_mae": 3.408987,
+      "catboost_rmse": 4.289634,
+      "catboost_bias": -0.955495,
+      "v3h_mae": 3.43017,
+      "delta_mae_catboost_menos_v3h": -0.021183
     },
     "LAT": {
-      "catboost_mae": 3.404743,
-      "catboost_rmse": 4.636508,
-      "catboost_bias": -2.281715,
-      "v3h_mae": 3.259704,
-      "delta_mae_catboost_menos_v3h": 0.145039
+      "catboost_mae": 3.408853,
+      "catboost_rmse": 4.666112,
+      "catboost_bias": -2.297878,
+      "v3h_mae": 3.277087,
+      "delta_mae_catboost_menos_v3h": 0.131766
     },
     "MEI": {
-      "catboost_mae": 2.650118,
-      "catboost_rmse": 4.053183,
-      "catboost_bias": -1.698311,
-      "v3h_mae": 2.697563,
-      "delta_mae_catboost_menos_v3h": -0.047445
+      "catboost_mae": 2.656545,
+      "catboost_rmse": 4.062249,
+      "catboost_bias": -1.704463,
+      "v3h_mae": 2.694897,
+      "delta_mae_catboost_menos_v3h": -0.038352
     },
     "ZAG": {
-      "catboost_mae": 2.969396,
-      "catboost_rmse": 4.039861,
-      "catboost_bias": -1.753481,
-      "v3h_mae": 2.848858,
-      "delta_mae_catboost_menos_v3h": 0.120538
+      "catboost_mae": 2.961973,
+      "catboost_rmse": 4.030068,
+      "catboost_bias": -1.727603,
+      "v3h_mae": 2.867427,
+      "delta_mae_catboost_menos_v3h": 0.094546
     }
   },
   "guardrails": {

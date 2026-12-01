@@ -1,9 +1,9 @@
 {
-  "gerado_em": "2026-11-23T22:33:24.094781+00:00",
+  "gerado_em": "2026-12-01T00:06:49.221506+00:00",
   "objetivo": "Isolar o ganho incremental de mando+forca no CatBoost sob folds temporais identicos.",
   "protocolo": "Para prever R, ambos os bracos treinam apenas em rodadas < R, com hiperparametros identicos. A unica diferenca e incluir ou remover features de mando/time/adversario. CatBoost usa bootstrap_type=No nos dois bracos para manter o teste deterministico e evitar amostragem MVS invalida em folds scout-posicao esparsos. Depois, ambos recebem a mesma calibracao residual online por posicao usando no maximo 5 rodadas OOS anteriores.",
   "gate_contexto_origem": "CONTEXTO_AUTORIZADO_NO_CHALLENGER",
-  "linhas": 7600,
+  "linhas": 8100,
   "rodadas": [
     10,
     11,
@@ -30,7 +30,9 @@
     32,
     33,
     34,
-    35
+    35,
+    36,
+    37
   ],
   "scouts": [
     "G",
@@ -74,117 +76,117 @@
   ],
   "geral": {
     "raw_contexto_off": {
-      "n": 7600,
-      "mae": 3.098774,
-      "rmse": 4.613501,
-      "bias": -2.262107
+      "n": 8100,
+      "mae": 3.108604,
+      "rmse": 4.628086,
+      "bias": -2.269739
     },
     "raw_contexto_on": {
-      "n": 7600,
-      "mae": 3.093452,
-      "rmse": 4.618138,
-      "bias": -2.276126
+      "n": 8100,
+      "mae": 3.10353,
+      "rmse": 4.632778,
+      "bias": -2.282352
     },
     "calibrado_contexto_off": {
-      "n": 7600,
-      "mae": 3.023208,
-      "rmse": 4.008729,
-      "bias": -0.142578
+      "n": 8100,
+      "mae": 3.032273,
+      "rmse": 4.020152,
+      "bias": -0.131651
     },
     "calibrado_contexto_on": {
-      "n": 7600,
-      "mae": 3.017388,
-      "rmse": 4.003004,
-      "bias": -0.145471
+      "n": 8100,
+      "mae": 3.027706,
+      "rmse": 4.015221,
+      "bias": -0.13367
     }
   },
   "delta_calibrado": {
-    "mae_on_menos_off": -0.00582,
-    "rmse_on_menos_off": -0.005725,
-    "rmse_variacao_relativa": -0.001428,
-    "bias_on_menos_off": -0.002893
+    "mae_on_menos_off": -0.004567,
+    "rmse_on_menos_off": -0.004931,
+    "rmse_variacao_relativa": -0.001227,
+    "bias_on_menos_off": -0.002019
   },
   "bootstrap_pareado_por_rodada": {
-    "n_rodadas": 26,
-    "delta_mae_contexto_on_menos_off": -0.005886,
+    "n_rodadas": 28,
+    "delta_mae_contexto_on_menos_off": -0.004397,
     "ic95": [
-      -0.01627,
-      0.004777
+      -0.01439,
+      0.005421
     ],
-    "probabilidade_contexto_on_melhor": 0.8605,
+    "probabilidade_contexto_on_melhor": 0.8034,
     "rodadas_contexto_on_melhor": 16,
-    "rodadas_contexto_off_melhor": 10,
+    "rodadas_contexto_off_melhor": 12,
     "empates": 0
   },
   "por_posicao": {
     "ATA": {
       "contexto_off_cal": {
-        "n": 2132,
-        "mae": 3.292684,
-        "rmse": 4.492719,
-        "bias": -0.195601
+        "n": 2269,
+        "mae": 3.301741,
+        "rmse": 4.503305,
+        "bias": -0.216645
       },
       "contexto_on_cal": {
-        "n": 2132,
-        "mae": 3.301952,
-        "rmse": 4.502343,
-        "bias": -0.194154
+        "n": 2269,
+        "mae": 3.311069,
+        "rmse": 4.513115,
+        "bias": -0.214955
       }
     },
     "GOL": {
       "contexto_off_cal": {
-        "n": 484,
-        "mae": 3.433552,
-        "rmse": 4.162747,
-        "bias": -0.066619
+        "n": 515,
+        "mae": 3.43712,
+        "rmse": 4.167169,
+        "bias": -0.072138
       },
       "contexto_on_cal": {
-        "n": 484,
-        "mae": 3.4007,
-        "rmse": 4.155253,
-        "bias": -0.035723
+        "n": 515,
+        "mae": 3.402411,
+        "rmse": 4.155589,
+        "bias": -0.04453
       }
     },
     "LAT": {
       "contexto_off_cal": {
-        "n": 1230,
-        "mae": 3.218936,
-        "rmse": 4.049099,
-        "bias": -0.180935
+        "n": 1320,
+        "mae": 3.236627,
+        "rmse": 4.075378,
+        "bias": -0.143632
       },
       "contexto_on_cal": {
-        "n": 1230,
-        "mae": 3.204722,
-        "rmse": 4.035927,
-        "bias": -0.202465
+        "n": 1320,
+        "mae": 3.228365,
+        "rmse": 4.066128,
+        "bias": -0.162536
       }
     },
     "MEI": {
       "contexto_off_cal": {
-        "n": 2592,
-        "mae": 2.681503,
-        "rmse": 3.678847,
-        "bias": -0.08039
+        "n": 2756,
+        "mae": 2.682904,
+        "rmse": 3.686878,
+        "bias": -0.082228
       },
       "contexto_on_cal": {
-        "n": 2592,
-        "mae": 2.686462,
-        "rmse": 3.680693,
-        "bias": -0.073619
+        "n": 2756,
+        "mae": 2.68749,
+        "rmse": 3.688461,
+        "bias": -0.075745
       }
     },
     "ZAG": {
       "contexto_off_cal": {
-        "n": 1162,
-        "mae": 2.9129,
-        "rmse": 3.64813,
-        "bias": -0.175049
+        "n": 1240,
+        "mae": 2.930013,
+        "rmse": 3.655009,
+        "bias": -0.097937
       },
       "contexto_on_cal": {
-        "n": 1162,
-        "mae": 2.875501,
-        "rmse": 3.599786,
-        "bias": -0.201811
+        "n": 1240,
+        "mae": 2.896126,
+        "rmse": 3.610074,
+        "bias": -0.11997
       }
     }
   },
@@ -977,6 +979,66 @@
       "rodada_prevista": 35,
       "posicao": "ATA",
       "max_rodada_treino": 34,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "GOL",
+      "max_rodada_treino": 35,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "LAT",
+      "max_rodada_treino": 35,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "ZAG",
+      "max_rodada_treino": 35,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "MEI",
+      "max_rodada_treino": 35,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "ATA",
+      "max_rodada_treino": 35,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "GOL",
+      "max_rodada_treino": 36,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "LAT",
+      "max_rodada_treino": 36,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "ZAG",
+      "max_rodada_treino": 36,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "MEI",
+      "max_rodada_treino": 36,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "ATA",
+      "max_rodada_treino": 36,
       "ok": true
     }
   ],
@@ -1890,6 +1952,76 @@
       "max_rodada_calibracao": 34,
       "ajuste": 2.936205,
       "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "GOL",
+      "max_rodada_calibracao": 35,
+      "ajuste": 1.730244,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "LAT",
+      "max_rodada_calibracao": 35,
+      "ajuste": 3.000889,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "ZAG",
+      "max_rodada_calibracao": 35,
+      "ajuste": 2.665302,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "MEI",
+      "max_rodada_calibracao": 35,
+      "ajuste": 1.758784,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "ATA",
+      "max_rodada_calibracao": 35,
+      "ajuste": 2.933594,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "GOL",
+      "max_rodada_calibracao": 36,
+      "ajuste": 1.707594,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "LAT",
+      "max_rodada_calibracao": 36,
+      "ajuste": 2.675543,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "ZAG",
+      "max_rodada_calibracao": 36,
+      "ajuste": 2.515207,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "MEI",
+      "max_rodada_calibracao": 36,
+      "ajuste": 1.627373,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "ATA",
+      "max_rodada_calibracao": 36,
+      "ajuste": 3.207725,
+      "ok": true
     }
   ],
   "provas_calibracao_on": [
@@ -2801,6 +2933,76 @@
       "posicao": "ATA",
       "max_rodada_calibracao": 34,
       "ajuste": 2.984189,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "GOL",
+      "max_rodada_calibracao": 35,
+      "ajuste": 1.689113,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "LAT",
+      "max_rodada_calibracao": 35,
+      "ajuste": 3.058072,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "ZAG",
+      "max_rodada_calibracao": 35,
+      "ajuste": 2.640802,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "MEI",
+      "max_rodada_calibracao": 35,
+      "ajuste": 1.733539,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 36,
+      "posicao": "ATA",
+      "max_rodada_calibracao": 35,
+      "ajuste": 2.974363,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "GOL",
+      "max_rodada_calibracao": 36,
+      "ajuste": 1.670471,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "LAT",
+      "max_rodada_calibracao": 36,
+      "ajuste": 2.719469,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "ZAG",
+      "max_rodada_calibracao": 36,
+      "ajuste": 2.481828,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "MEI",
+      "max_rodada_calibracao": 36,
+      "ajuste": 1.589644,
+      "ok": true
+    },
+    {
+      "rodada_prevista": 37,
+      "posicao": "ATA",
+      "max_rodada_calibracao": 36,
+      "ajuste": 3.240071,
       "ok": true
     }
   ],
@@ -78804,6 +79006,5006 @@
       "catboost_contexto_on": 1.392942,
       "catboost_contexto_off_cal": 3.244507,
       "catboost_contexto_on_cal": 3.233613
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 37656,
+      "posicao": "GOL",
+      "real": 5.0,
+      "catboost_contexto_off": 2.736718,
+      "catboost_contexto_on": 2.01963,
+      "catboost_contexto_off_cal": 4.466962,
+      "catboost_contexto_on_cal": 3.708744
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 37715,
+      "posicao": "ZAG",
+      "real": 6.3,
+      "catboost_contexto_off": 1.217164,
+      "catboost_contexto_on": 1.147024,
+      "catboost_contexto_off_cal": 3.882465,
+      "catboost_contexto_on_cal": 3.787826
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 39148,
+      "posicao": "ATA",
+      "real": 0.2,
+      "catboost_contexto_off": 0.251727,
+      "catboost_contexto_on": 0.578437,
+      "catboost_contexto_off_cal": 3.18532,
+      "catboost_contexto_on_cal": 3.5528
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 42500,
+      "posicao": "LAT",
+      "real": 2.9,
+      "catboost_contexto_off": 1.36077,
+      "catboost_contexto_on": 1.290904,
+      "catboost_contexto_off_cal": 4.361659,
+      "catboost_contexto_on_cal": 4.348976
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 51413,
+      "posicao": "GOL",
+      "real": 9.4,
+      "catboost_contexto_off": 3.006821,
+      "catboost_contexto_on": 3.947988,
+      "catboost_contexto_off_cal": 4.737065,
+      "catboost_contexto_on_cal": 5.637101
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 51772,
+      "posicao": "MEI",
+      "real": 3.5,
+      "catboost_contexto_off": 0.622679,
+      "catboost_contexto_on": 0.673434,
+      "catboost_contexto_off_cal": 2.381463,
+      "catboost_contexto_on_cal": 2.406972
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 61987,
+      "posicao": "LAT",
+      "real": 1.9,
+      "catboost_contexto_off": 1.181467,
+      "catboost_contexto_on": 1.582867,
+      "catboost_contexto_off_cal": 4.182356,
+      "catboost_contexto_on_cal": 4.640939
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 62977,
+      "posicao": "MEI",
+      "real": 0.8,
+      "catboost_contexto_off": 1.618707,
+      "catboost_contexto_on": 1.639319,
+      "catboost_contexto_off_cal": 3.377491,
+      "catboost_contexto_on_cal": 3.372857
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 63007,
+      "posicao": "MEI",
+      "real": 7.1,
+      "catboost_contexto_off": 1.306253,
+      "catboost_contexto_on": 1.25937,
+      "catboost_contexto_off_cal": 3.065038,
+      "catboost_contexto_on_cal": 2.992909
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 63289,
+      "posicao": "MEI",
+      "real": -0.6,
+      "catboost_contexto_off": 0.117171,
+      "catboost_contexto_on": 0.387522,
+      "catboost_contexto_off_cal": 1.875956,
+      "catboost_contexto_on_cal": 2.121061
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 68708,
+      "posicao": "MEI",
+      "real": 1.8,
+      "catboost_contexto_off": 0.176089,
+      "catboost_contexto_on": 0.533059,
+      "catboost_contexto_off_cal": 1.934873,
+      "catboost_contexto_on_cal": 2.266598
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 68899,
+      "posicao": "MEI",
+      "real": 2.8,
+      "catboost_contexto_off": 1.010418,
+      "catboost_contexto_on": 1.065912,
+      "catboost_contexto_off_cal": 2.769202,
+      "catboost_contexto_on_cal": 2.79945
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 68928,
+      "posicao": "GOL",
+      "real": 5.5,
+      "catboost_contexto_off": 2.936352,
+      "catboost_contexto_on": 2.784677,
+      "catboost_contexto_off_cal": 4.666596,
+      "catboost_contexto_on_cal": 4.47379
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 68952,
+      "posicao": "ATA",
+      "real": 5.0,
+      "catboost_contexto_off": 0.296725,
+      "catboost_contexto_on": 0.301914,
+      "catboost_contexto_off_cal": 3.230318,
+      "catboost_contexto_on_cal": 3.276277
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 69140,
+      "posicao": "MEI",
+      "real": -0.1,
+      "catboost_contexto_off": 1.408367,
+      "catboost_contexto_on": 1.440499,
+      "catboost_contexto_off_cal": 3.167151,
+      "catboost_contexto_on_cal": 3.174037
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 69783,
+      "posicao": "ZAG",
+      "real": 3.2,
+      "catboost_contexto_off": 1.24272,
+      "catboost_contexto_on": 1.588398,
+      "catboost_contexto_off_cal": 3.908021,
+      "catboost_contexto_on_cal": 4.2292
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 70360,
+      "posicao": "ATA",
+      "real": 12.2,
+      "catboost_contexto_off": 0.449714,
+      "catboost_contexto_on": 0.42913,
+      "catboost_contexto_off_cal": 3.383307,
+      "catboost_contexto_on_cal": 3.403493
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 70666,
+      "posicao": "ZAG",
+      "real": -1.3,
+      "catboost_contexto_off": 1.349105,
+      "catboost_contexto_on": 1.180055,
+      "catboost_contexto_off_cal": 4.014407,
+      "catboost_contexto_on_cal": 3.820857
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 71123,
+      "posicao": "MEI",
+      "real": 4.7,
+      "catboost_contexto_off": 1.651401,
+      "catboost_contexto_on": 1.653939,
+      "catboost_contexto_off_cal": 3.410185,
+      "catboost_contexto_on_cal": 3.387478
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 71227,
+      "posicao": "ZAG",
+      "real": 11.0,
+      "catboost_contexto_off": 1.23088,
+      "catboost_contexto_on": 1.259691,
+      "catboost_contexto_off_cal": 3.896182,
+      "catboost_contexto_on_cal": 3.900493
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 71536,
+      "posicao": "MEI",
+      "real": 3.9,
+      "catboost_contexto_off": 1.730885,
+      "catboost_contexto_on": 1.774686,
+      "catboost_contexto_off_cal": 3.489669,
+      "catboost_contexto_on_cal": 3.508225
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 71631,
+      "posicao": "GOL",
+      "real": 16.4,
+      "catboost_contexto_off": 3.386031,
+      "catboost_contexto_on": 3.142729,
+      "catboost_contexto_off_cal": 5.116275,
+      "catboost_contexto_on_cal": 4.831842
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 71684,
+      "posicao": "ZAG",
+      "real": 5.7,
+      "catboost_contexto_off": 1.32598,
+      "catboost_contexto_on": 1.731198,
+      "catboost_contexto_off_cal": 3.991281,
+      "catboost_contexto_on_cal": 4.372
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 72018,
+      "posicao": "GOL",
+      "real": 8.9,
+      "catboost_contexto_off": 3.168371,
+      "catboost_contexto_on": 3.104387,
+      "catboost_contexto_off_cal": 4.898615,
+      "catboost_contexto_on_cal": 4.7935
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 72493,
+      "posicao": "LAT",
+      "real": 2.7,
+      "catboost_contexto_off": 1.33863,
+      "catboost_contexto_on": 1.10341,
+      "catboost_contexto_off_cal": 4.339518,
+      "catboost_contexto_on_cal": 4.161482
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 72951,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.093927,
+      "catboost_contexto_on": 1.183695,
+      "catboost_contexto_off_cal": 3.759229,
+      "catboost_contexto_on_cal": 3.824496
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 73992,
+      "posicao": "LAT",
+      "real": 0.5,
+      "catboost_contexto_off": 1.696826,
+      "catboost_contexto_on": 1.805585,
+      "catboost_contexto_off_cal": 4.697715,
+      "catboost_contexto_on_cal": 4.863657
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 78445,
+      "posicao": "LAT",
+      "real": 7.6,
+      "catboost_contexto_off": 1.268794,
+      "catboost_contexto_on": 1.280461,
+      "catboost_contexto_off_cal": 4.269683,
+      "catboost_contexto_on_cal": 4.338533
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 78478,
+      "posicao": "MEI",
+      "real": -1.3,
+      "catboost_contexto_off": 1.288616,
+      "catboost_contexto_on": 1.305224,
+      "catboost_contexto_off_cal": 3.0474,
+      "catboost_contexto_on_cal": 3.038763
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 78605,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.329251,
+      "catboost_contexto_on": 1.283604,
+      "catboost_contexto_off_cal": 3.088035,
+      "catboost_contexto_on_cal": 3.017142
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 78850,
+      "posicao": "LAT",
+      "real": 3.3,
+      "catboost_contexto_off": 0.648425,
+      "catboost_contexto_on": -0.813304,
+      "catboost_contexto_off_cal": 3.649314,
+      "catboost_contexto_on_cal": 2.244768
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 78855,
+      "posicao": "ZAG",
+      "real": 10.4,
+      "catboost_contexto_off": 1.299296,
+      "catboost_contexto_on": 1.545749,
+      "catboost_contexto_off_cal": 3.964597,
+      "catboost_contexto_on_cal": 4.18655
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 79701,
+      "posicao": "MEI",
+      "real": 6.0,
+      "catboost_contexto_off": 0.104902,
+      "catboost_contexto_on": 0.025674,
+      "catboost_contexto_off_cal": 1.863687,
+      "catboost_contexto_on_cal": 1.759212
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 80061,
+      "posicao": "MEI",
+      "real": 0.2,
+      "catboost_contexto_off": 1.224587,
+      "catboost_contexto_on": 1.220843,
+      "catboost_contexto_off_cal": 2.983372,
+      "catboost_contexto_on_cal": 2.954381
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 80076,
+      "posicao": "ATA",
+      "real": 0.5,
+      "catboost_contexto_off": 0.059494,
+      "catboost_contexto_on": 0.041005,
+      "catboost_contexto_off_cal": 2.993088,
+      "catboost_contexto_on_cal": 3.015368
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 80129,
+      "posicao": "MEI",
+      "real": 6.5,
+      "catboost_contexto_off": 1.739944,
+      "catboost_contexto_on": 1.715844,
+      "catboost_contexto_off_cal": 3.498728,
+      "catboost_contexto_on_cal": 3.449383
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 80196,
+      "posicao": "MEI",
+      "real": 1.0,
+      "catboost_contexto_off": 0.184501,
+      "catboost_contexto_on": 0.380659,
+      "catboost_contexto_off_cal": 1.943286,
+      "catboost_contexto_on_cal": 2.114197
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 80287,
+      "posicao": "ATA",
+      "real": 10.6,
+      "catboost_contexto_off": 0.720526,
+      "catboost_contexto_on": 0.561729,
+      "catboost_contexto_off_cal": 3.654119,
+      "catboost_contexto_on_cal": 3.536092
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 80313,
+      "posicao": "LAT",
+      "real": 0.0,
+      "catboost_contexto_off": 1.133009,
+      "catboost_contexto_on": 1.243032,
+      "catboost_contexto_off_cal": 4.133898,
+      "catboost_contexto_on_cal": 4.301104
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 80570,
+      "posicao": "LAT",
+      "real": -3.6,
+      "catboost_contexto_off": 1.187482,
+      "catboost_contexto_on": 1.295111,
+      "catboost_contexto_off_cal": 4.188371,
+      "catboost_contexto_on_cal": 4.353183
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 82628,
+      "posicao": "LAT",
+      "real": 11.2,
+      "catboost_contexto_off": 1.897667,
+      "catboost_contexto_on": 1.623948,
+      "catboost_contexto_off_cal": 4.898555,
+      "catboost_contexto_on_cal": 4.68202
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 82730,
+      "posicao": "GOL",
+      "real": 1.2,
+      "catboost_contexto_off": 2.854757,
+      "catboost_contexto_on": 3.532858,
+      "catboost_contexto_off_cal": 4.585001,
+      "catboost_contexto_on_cal": 5.221971
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 83257,
+      "posicao": "ATA",
+      "real": 1.6,
+      "catboost_contexto_off": 1.784777,
+      "catboost_contexto_on": 1.579289,
+      "catboost_contexto_off_cal": 4.718371,
+      "catboost_contexto_on_cal": 4.553652
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 83433,
+      "posicao": "MEI",
+      "real": -0.6,
+      "catboost_contexto_off": 1.788576,
+      "catboost_contexto_on": 1.841266,
+      "catboost_contexto_off_cal": 3.54736,
+      "catboost_contexto_on_cal": 3.574805
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 84042,
+      "posicao": "ATA",
+      "real": 10.9,
+      "catboost_contexto_off": 0.331774,
+      "catboost_contexto_on": 0.320995,
+      "catboost_contexto_off_cal": 3.265367,
+      "catboost_contexto_on_cal": 3.295358
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 84339,
+      "posicao": "LAT",
+      "real": 4.9,
+      "catboost_contexto_off": 1.629901,
+      "catboost_contexto_on": 1.571391,
+      "catboost_contexto_off_cal": 4.63079,
+      "catboost_contexto_on_cal": 4.629463
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 84626,
+      "posicao": "MEI",
+      "real": 3.8,
+      "catboost_contexto_off": 2.292214,
+      "catboost_contexto_on": 2.192244,
+      "catboost_contexto_off_cal": 4.050998,
+      "catboost_contexto_on_cal": 3.925783
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 84674,
+      "posicao": "MEI",
+      "real": -1.6,
+      "catboost_contexto_off": 1.717568,
+      "catboost_contexto_on": 1.770976,
+      "catboost_contexto_off_cal": 3.476353,
+      "catboost_contexto_on_cal": 3.504515
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 84735,
+      "posicao": "MEI",
+      "real": 3.7,
+      "catboost_contexto_off": 1.275394,
+      "catboost_contexto_on": 1.35717,
+      "catboost_contexto_off_cal": 3.034178,
+      "catboost_contexto_on_cal": 3.090709
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 84816,
+      "posicao": "LAT",
+      "real": 0.7,
+      "catboost_contexto_off": 1.519088,
+      "catboost_contexto_on": 1.349175,
+      "catboost_contexto_off_cal": 4.519977,
+      "catboost_contexto_on_cal": 4.407247
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 84847,
+      "posicao": "ZAG",
+      "real": 1.5,
+      "catboost_contexto_off": 2.300087,
+      "catboost_contexto_on": 2.284682,
+      "catboost_contexto_off_cal": 4.965389,
+      "catboost_contexto_on_cal": 4.925484
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 85403,
+      "posicao": "MEI",
+      "real": 0.2,
+      "catboost_contexto_off": 1.175351,
+      "catboost_contexto_on": 1.026807,
+      "catboost_contexto_off_cal": 2.934136,
+      "catboost_contexto_on_cal": 2.760346
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 86757,
+      "posicao": "ATA",
+      "real": 6.3,
+      "catboost_contexto_off": 1.857522,
+      "catboost_contexto_on": 2.062101,
+      "catboost_contexto_off_cal": 4.791116,
+      "catboost_contexto_on_cal": 5.036465
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 86777,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 0.131859,
+      "catboost_contexto_on": 0.207397,
+      "catboost_contexto_off_cal": 1.890644,
+      "catboost_contexto_on_cal": 1.940936
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 86859,
+      "posicao": "MEI",
+      "real": -0.1,
+      "catboost_contexto_off": 1.400097,
+      "catboost_contexto_on": 1.370233,
+      "catboost_contexto_off_cal": 3.158882,
+      "catboost_contexto_on_cal": 3.103771
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 87008,
+      "posicao": "GOL",
+      "real": 2.9,
+      "catboost_contexto_off": 2.749351,
+      "catboost_contexto_on": 3.318864,
+      "catboost_contexto_off_cal": 4.479595,
+      "catboost_contexto_on_cal": 5.007977
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 87342,
+      "posicao": "ZAG",
+      "real": 6.2,
+      "catboost_contexto_off": 1.774477,
+      "catboost_contexto_on": 1.214078,
+      "catboost_contexto_off_cal": 4.439779,
+      "catboost_contexto_on_cal": 3.85488
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 87863,
+      "posicao": "MEI",
+      "real": 5.0,
+      "catboost_contexto_off": 0.396226,
+      "catboost_contexto_on": 0.709552,
+      "catboost_contexto_off_cal": 2.15501,
+      "catboost_contexto_on_cal": 2.44309
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 87887,
+      "posicao": "ZAG",
+      "real": 6.5,
+      "catboost_contexto_off": 1.32064,
+      "catboost_contexto_on": 1.452086,
+      "catboost_contexto_off_cal": 3.985942,
+      "catboost_contexto_on_cal": 4.092888
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 88393,
+      "posicao": "LAT",
+      "real": 0.0,
+      "catboost_contexto_off": 1.144879,
+      "catboost_contexto_on": 1.226751,
+      "catboost_contexto_off_cal": 4.145767,
+      "catboost_contexto_on_cal": 4.284823
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 89274,
+      "posicao": "MEI",
+      "real": 1.4,
+      "catboost_contexto_off": 1.356891,
+      "catboost_contexto_on": 1.412578,
+      "catboost_contexto_off_cal": 3.115675,
+      "catboost_contexto_on_cal": 3.146116
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 89368,
+      "posicao": "ATA",
+      "real": 12.4,
+      "catboost_contexto_off": 0.600275,
+      "catboost_contexto_on": 0.480028,
+      "catboost_contexto_off_cal": 3.533868,
+      "catboost_contexto_on_cal": 3.454391
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 89637,
+      "posicao": "MEI",
+      "real": 2.0,
+      "catboost_contexto_off": 1.256489,
+      "catboost_contexto_on": 1.33406,
+      "catboost_contexto_off_cal": 3.015274,
+      "catboost_contexto_on_cal": 3.067598
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 89837,
+      "posicao": "MEI",
+      "real": 3.2,
+      "catboost_contexto_off": 0.920123,
+      "catboost_contexto_on": 1.067955,
+      "catboost_contexto_off_cal": 2.678907,
+      "catboost_contexto_on_cal": 2.801493
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 89840,
+      "posicao": "ATA",
+      "real": 4.9,
+      "catboost_contexto_off": 0.624997,
+      "catboost_contexto_on": 0.531556,
+      "catboost_contexto_off_cal": 3.558591,
+      "catboost_contexto_on_cal": 3.505919
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 89883,
+      "posicao": "MEI",
+      "real": 2.6,
+      "catboost_contexto_off": 1.689138,
+      "catboost_contexto_on": 1.682923,
+      "catboost_contexto_off_cal": 3.447922,
+      "catboost_contexto_on_cal": 3.416461
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90031,
+      "posicao": "ATA",
+      "real": 7.4,
+      "catboost_contexto_off": 0.400062,
+      "catboost_contexto_on": 0.563638,
+      "catboost_contexto_off_cal": 3.333656,
+      "catboost_contexto_on_cal": 3.538002
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90061,
+      "posicao": "LAT",
+      "real": 6.3,
+      "catboost_contexto_off": 1.393306,
+      "catboost_contexto_on": 1.342364,
+      "catboost_contexto_off_cal": 4.394195,
+      "catboost_contexto_on_cal": 4.400436
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90285,
+      "posicao": "ATA",
+      "real": 4.9,
+      "catboost_contexto_off": 0.083415,
+      "catboost_contexto_on": 0.162291,
+      "catboost_contexto_off_cal": 3.017009,
+      "catboost_contexto_on_cal": 3.136654
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90302,
+      "posicao": "ATA",
+      "real": 1.7,
+      "catboost_contexto_off": 2.139777,
+      "catboost_contexto_on": 1.698527,
+      "catboost_contexto_off_cal": 5.07337,
+      "catboost_contexto_on_cal": 4.67289
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90532,
+      "posicao": "MEI",
+      "real": 1.7,
+      "catboost_contexto_off": 2.034952,
+      "catboost_contexto_on": 2.057749,
+      "catboost_contexto_off_cal": 3.793736,
+      "catboost_contexto_on_cal": 3.791287
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90588,
+      "posicao": "MEI",
+      "real": 1.2,
+      "catboost_contexto_off": 1.403412,
+      "catboost_contexto_on": 1.47808,
+      "catboost_contexto_off_cal": 3.162196,
+      "catboost_contexto_on_cal": 3.211618
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90703,
+      "posicao": "MEI",
+      "real": 3.4,
+      "catboost_contexto_off": 0.542658,
+      "catboost_contexto_on": 0.475733,
+      "catboost_contexto_off_cal": 2.301442,
+      "catboost_contexto_on_cal": 2.209271
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90768,
+      "posicao": "ZAG",
+      "real": 6.7,
+      "catboost_contexto_off": 1.069873,
+      "catboost_contexto_on": 1.088604,
+      "catboost_contexto_off_cal": 3.735175,
+      "catboost_contexto_on_cal": 3.729406
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 90917,
+      "posicao": "ATA",
+      "real": 0.0,
+      "catboost_contexto_off": 0.54624,
+      "catboost_contexto_on": 0.572992,
+      "catboost_contexto_off_cal": 3.479834,
+      "catboost_contexto_on_cal": 3.547355
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 91101,
+      "posicao": "GOL",
+      "real": 4.7,
+      "catboost_contexto_off": 3.978895,
+      "catboost_contexto_on": 2.659635,
+      "catboost_contexto_off_cal": 5.709139,
+      "catboost_contexto_on_cal": 4.348748
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 91573,
+      "posicao": "ZAG",
+      "real": 1.2,
+      "catboost_contexto_off": 1.584962,
+      "catboost_contexto_on": 1.845947,
+      "catboost_contexto_off_cal": 4.250263,
+      "catboost_contexto_on_cal": 4.486748
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 91607,
+      "posicao": "ATA",
+      "real": 1.2,
+      "catboost_contexto_off": 0.561552,
+      "catboost_contexto_on": 0.492556,
+      "catboost_contexto_off_cal": 3.495146,
+      "catboost_contexto_on_cal": 3.466919
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 91706,
+      "posicao": "LAT",
+      "real": 7.0,
+      "catboost_contexto_off": 2.196634,
+      "catboost_contexto_on": 2.351759,
+      "catboost_contexto_off_cal": 5.197522,
+      "catboost_contexto_on_cal": 5.409831
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 91772,
+      "posicao": "ZAG",
+      "real": 0.6,
+      "catboost_contexto_off": 1.058004,
+      "catboost_contexto_on": 1.025587,
+      "catboost_contexto_off_cal": 3.723306,
+      "catboost_contexto_on_cal": 3.666388
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 91866,
+      "posicao": "ZAG",
+      "real": 3.3,
+      "catboost_contexto_off": 1.199365,
+      "catboost_contexto_on": 1.337791,
+      "catboost_contexto_off_cal": 3.864666,
+      "catboost_contexto_on_cal": 3.978593
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 91908,
+      "posicao": "ATA",
+      "real": 3.3,
+      "catboost_contexto_off": 1.717889,
+      "catboost_contexto_on": 1.518207,
+      "catboost_contexto_off_cal": 4.651482,
+      "catboost_contexto_on_cal": 4.492571
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 92171,
+      "posicao": "ATA",
+      "real": 6.0,
+      "catboost_contexto_off": 0.060068,
+      "catboost_contexto_on": 0.187393,
+      "catboost_contexto_off_cal": 2.993662,
+      "catboost_contexto_on_cal": 3.161756
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 92182,
+      "posicao": "ZAG",
+      "real": -0.6,
+      "catboost_contexto_off": 2.111472,
+      "catboost_contexto_on": 1.828382,
+      "catboost_contexto_off_cal": 4.776774,
+      "catboost_contexto_on_cal": 4.469183
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 92696,
+      "posicao": "ATA",
+      "real": 14.0,
+      "catboost_contexto_off": 0.411607,
+      "catboost_contexto_on": 0.335125,
+      "catboost_contexto_off_cal": 3.3452,
+      "catboost_contexto_on_cal": 3.309489
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 92811,
+      "posicao": "ATA",
+      "real": 4.1,
+      "catboost_contexto_off": 0.270546,
+      "catboost_contexto_on": 0.274899,
+      "catboost_contexto_off_cal": 3.204139,
+      "catboost_contexto_on_cal": 3.249262
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 92981,
+      "posicao": "MEI",
+      "real": 1.1,
+      "catboost_contexto_off": 1.308788,
+      "catboost_contexto_on": 1.352029,
+      "catboost_contexto_off_cal": 3.067572,
+      "catboost_contexto_on_cal": 3.085567
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 93478,
+      "posicao": "ATA",
+      "real": 0.5,
+      "catboost_contexto_off": 0.262225,
+      "catboost_contexto_on": 0.375246,
+      "catboost_contexto_off_cal": 3.195819,
+      "catboost_contexto_on_cal": 3.34961
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 93637,
+      "posicao": "LAT",
+      "real": 0.5,
+      "catboost_contexto_off": 1.50122,
+      "catboost_contexto_on": 1.389746,
+      "catboost_contexto_off_cal": 4.502109,
+      "catboost_contexto_on_cal": 4.447817
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 93716,
+      "posicao": "LAT",
+      "real": 2.2,
+      "catboost_contexto_off": 1.394027,
+      "catboost_contexto_on": 1.278494,
+      "catboost_contexto_off_cal": 4.394916,
+      "catboost_contexto_on_cal": 4.336566
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 93790,
+      "posicao": "MEI",
+      "real": 1.5,
+      "catboost_contexto_off": 1.301269,
+      "catboost_contexto_on": 1.364992,
+      "catboost_contexto_off_cal": 3.060054,
+      "catboost_contexto_on_cal": 3.09853
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 93988,
+      "posicao": "ATA",
+      "real": 9.4,
+      "catboost_contexto_off": 0.669318,
+      "catboost_contexto_on": 0.703422,
+      "catboost_contexto_off_cal": 3.602911,
+      "catboost_contexto_on_cal": 3.677786
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 94514,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.373647,
+      "catboost_contexto_on": 1.46362,
+      "catboost_contexto_off_cal": 4.038949,
+      "catboost_contexto_on_cal": 4.104422
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 94583,
+      "posicao": "ATA",
+      "real": 1.6,
+      "catboost_contexto_off": 1.490311,
+      "catboost_contexto_on": 1.117395,
+      "catboost_contexto_off_cal": 4.423905,
+      "catboost_contexto_on_cal": 4.091758
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 94930,
+      "posicao": "MEI",
+      "real": 6.9,
+      "catboost_contexto_off": 1.446754,
+      "catboost_contexto_on": 1.60877,
+      "catboost_contexto_off_cal": 3.205539,
+      "catboost_contexto_on_cal": 3.342309
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 94968,
+      "posicao": "LAT",
+      "real": 7.4,
+      "catboost_contexto_off": 1.630751,
+      "catboost_contexto_on": 1.643059,
+      "catboost_contexto_off_cal": 4.631639,
+      "catboost_contexto_on_cal": 4.701131
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 95131,
+      "posicao": "ATA",
+      "real": 2.5,
+      "catboost_contexto_off": 0.689305,
+      "catboost_contexto_on": 0.495541,
+      "catboost_contexto_off_cal": 3.622899,
+      "catboost_contexto_on_cal": 3.469905
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 95332,
+      "posicao": "ATA",
+      "real": 0.9,
+      "catboost_contexto_off": 1.181237,
+      "catboost_contexto_on": 1.249615,
+      "catboost_contexto_off_cal": 4.11483,
+      "catboost_contexto_on_cal": 4.223978
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 95466,
+      "posicao": "LAT",
+      "real": 2.6,
+      "catboost_contexto_off": 2.94032,
+      "catboost_contexto_on": 2.518051,
+      "catboost_contexto_off_cal": 5.941209,
+      "catboost_contexto_on_cal": 5.576123
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 95541,
+      "posicao": "MEI",
+      "real": -1.0,
+      "catboost_contexto_off": 1.57424,
+      "catboost_contexto_on": 1.66107,
+      "catboost_contexto_off_cal": 3.333024,
+      "catboost_contexto_on_cal": 3.394608
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 96610,
+      "posicao": "MEI",
+      "real": 9.9,
+      "catboost_contexto_off": 2.36683,
+      "catboost_contexto_on": 2.125673,
+      "catboost_contexto_off_cal": 4.125614,
+      "catboost_contexto_on_cal": 3.859212
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97101,
+      "posicao": "LAT",
+      "real": 1.2,
+      "catboost_contexto_off": 1.472656,
+      "catboost_contexto_on": 1.369724,
+      "catboost_contexto_off_cal": 4.473544,
+      "catboost_contexto_on_cal": 4.427796
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97145,
+      "posicao": "MEI",
+      "real": 1.7,
+      "catboost_contexto_off": 1.455694,
+      "catboost_contexto_on": 1.334638,
+      "catboost_contexto_off_cal": 3.214479,
+      "catboost_contexto_on_cal": 3.068177
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97321,
+      "posicao": "ATA",
+      "real": 5.8,
+      "catboost_contexto_off": 2.25726,
+      "catboost_contexto_on": 1.675019,
+      "catboost_contexto_off_cal": 5.190854,
+      "catboost_contexto_on_cal": 4.649383
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97432,
+      "posicao": "ZAG",
+      "real": -1.3,
+      "catboost_contexto_off": 1.146492,
+      "catboost_contexto_on": 1.253101,
+      "catboost_contexto_off_cal": 3.811794,
+      "catboost_contexto_on_cal": 3.893902
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97450,
+      "posicao": "ATA",
+      "real": 1.5,
+      "catboost_contexto_off": 0.391186,
+      "catboost_contexto_on": 0.427088,
+      "catboost_contexto_off_cal": 3.32478,
+      "catboost_contexto_on_cal": 3.401452
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97460,
+      "posicao": "ZAG",
+      "real": -0.3,
+      "catboost_contexto_off": 1.103751,
+      "catboost_contexto_on": 1.240213,
+      "catboost_contexto_off_cal": 3.769052,
+      "catboost_contexto_on_cal": 3.881014
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97468,
+      "posicao": "LAT",
+      "real": -3.4,
+      "catboost_contexto_off": 1.184182,
+      "catboost_contexto_on": 1.240648,
+      "catboost_contexto_off_cal": 4.185071,
+      "catboost_contexto_on_cal": 4.29872
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97520,
+      "posicao": "MEI",
+      "real": 3.0,
+      "catboost_contexto_off": 1.298305,
+      "catboost_contexto_on": 1.362997,
+      "catboost_contexto_off_cal": 3.057089,
+      "catboost_contexto_on_cal": 3.096536
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97795,
+      "posicao": "LAT",
+      "real": -0.1,
+      "catboost_contexto_off": 1.424767,
+      "catboost_contexto_on": 1.43183,
+      "catboost_contexto_off_cal": 4.425655,
+      "catboost_contexto_on_cal": 4.489902
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97810,
+      "posicao": "ATA",
+      "real": 6.8,
+      "catboost_contexto_off": 1.60775,
+      "catboost_contexto_on": 1.382966,
+      "catboost_contexto_off_cal": 4.541343,
+      "catboost_contexto_on_cal": 4.357329
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97867,
+      "posicao": "ZAG",
+      "real": 3.2,
+      "catboost_contexto_off": 1.364876,
+      "catboost_contexto_on": 1.151509,
+      "catboost_contexto_off_cal": 4.030178,
+      "catboost_contexto_on_cal": 3.792311
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97868,
+      "posicao": "LAT",
+      "real": 0.2,
+      "catboost_contexto_off": 3.049834,
+      "catboost_contexto_on": 2.565825,
+      "catboost_contexto_off_cal": 6.050723,
+      "catboost_contexto_on_cal": 5.623897
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97899,
+      "posicao": "LAT",
+      "real": 3.0,
+      "catboost_contexto_off": 1.704313,
+      "catboost_contexto_on": 1.642052,
+      "catboost_contexto_off_cal": 4.705202,
+      "catboost_contexto_on_cal": 4.700124
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 97900,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 0.753898,
+      "catboost_contexto_on": 1.017733,
+      "catboost_contexto_off_cal": 3.4192,
+      "catboost_contexto_on_cal": 3.658534
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 98022,
+      "posicao": "MEI",
+      "real": 1.5,
+      "catboost_contexto_off": 1.654499,
+      "catboost_contexto_on": 1.723832,
+      "catboost_contexto_off_cal": 3.413284,
+      "catboost_contexto_on_cal": 3.457371
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 98333,
+      "posicao": "GOL",
+      "real": 7.3,
+      "catboost_contexto_off": 2.60813,
+      "catboost_contexto_on": 3.044018,
+      "catboost_contexto_off_cal": 4.338374,
+      "catboost_contexto_on_cal": 4.733131
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 98484,
+      "posicao": "ZAG",
+      "real": 1.7,
+      "catboost_contexto_off": 0.82734,
+      "catboost_contexto_on": 0.852505,
+      "catboost_contexto_off_cal": 3.492641,
+      "catboost_contexto_on_cal": 3.493307
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 98517,
+      "posicao": "MEI",
+      "real": 0.3,
+      "catboost_contexto_off": 0.552305,
+      "catboost_contexto_on": 0.48019,
+      "catboost_contexto_off_cal": 2.31109,
+      "catboost_contexto_on_cal": 2.213729
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 98672,
+      "posicao": "MEI",
+      "real": 8.6,
+      "catboost_contexto_off": 0.378707,
+      "catboost_contexto_on": 0.807636,
+      "catboost_contexto_off_cal": 2.137491,
+      "catboost_contexto_on_cal": 2.541174
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 98873,
+      "posicao": "ATA",
+      "real": 19.8,
+      "catboost_contexto_off": 2.462594,
+      "catboost_contexto_on": 2.515219,
+      "catboost_contexto_off_cal": 5.396188,
+      "catboost_contexto_on_cal": 5.489582
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 98974,
+      "posicao": "LAT",
+      "real": 1.1,
+      "catboost_contexto_off": 1.456238,
+      "catboost_contexto_on": 1.277127,
+      "catboost_contexto_off_cal": 4.457127,
+      "catboost_contexto_on_cal": 4.335199
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 99213,
+      "posicao": "LAT",
+      "real": 1.6,
+      "catboost_contexto_off": 1.744465,
+      "catboost_contexto_on": 1.528467,
+      "catboost_contexto_off_cal": 4.745354,
+      "catboost_contexto_on_cal": 4.586539
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 99440,
+      "posicao": "MEI",
+      "real": 12.4,
+      "catboost_contexto_off": 1.864437,
+      "catboost_contexto_on": 1.780994,
+      "catboost_contexto_off_cal": 3.623221,
+      "catboost_contexto_on_cal": 3.514533
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 99520,
+      "posicao": "MEI",
+      "real": 7.4,
+      "catboost_contexto_off": 1.711127,
+      "catboost_contexto_on": 1.752068,
+      "catboost_contexto_off_cal": 3.469911,
+      "catboost_contexto_on_cal": 3.485607
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 99552,
+      "posicao": "GOL",
+      "real": 6.0,
+      "catboost_contexto_off": 2.31452,
+      "catboost_contexto_on": 2.830552,
+      "catboost_contexto_off_cal": 4.044764,
+      "catboost_contexto_on_cal": 4.519665
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 99789,
+      "posicao": "ATA",
+      "real": 0.0,
+      "catboost_contexto_off": 0.378439,
+      "catboost_contexto_on": 0.424306,
+      "catboost_contexto_off_cal": 3.312032,
+      "catboost_contexto_on_cal": 3.398669
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 99815,
+      "posicao": "MEI",
+      "real": 12.8,
+      "catboost_contexto_off": 1.211326,
+      "catboost_contexto_on": 1.641161,
+      "catboost_contexto_off_cal": 2.97011,
+      "catboost_contexto_on_cal": 3.3747
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 100742,
+      "posicao": "MEI",
+      "real": -0.3,
+      "catboost_contexto_off": 1.215686,
+      "catboost_contexto_on": 1.056515,
+      "catboost_contexto_off_cal": 2.974471,
+      "catboost_contexto_on_cal": 2.790053
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 100804,
+      "posicao": "ZAG",
+      "real": -0.1,
+      "catboost_contexto_off": 1.114908,
+      "catboost_contexto_on": 1.278841,
+      "catboost_contexto_off_cal": 3.78021,
+      "catboost_contexto_on_cal": 3.919643
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 100848,
+      "posicao": "LAT",
+      "real": 1.5,
+      "catboost_contexto_off": 1.101565,
+      "catboost_contexto_on": 1.299477,
+      "catboost_contexto_off_cal": 4.102454,
+      "catboost_contexto_on_cal": 4.357549
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 100898,
+      "posicao": "LAT",
+      "real": 6.9,
+      "catboost_contexto_off": 1.341338,
+      "catboost_contexto_on": 1.215709,
+      "catboost_contexto_off_cal": 4.342227,
+      "catboost_contexto_on_cal": 4.273781
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 100987,
+      "posicao": "MEI",
+      "real": -0.6,
+      "catboost_contexto_off": 2.008678,
+      "catboost_contexto_on": 2.026575,
+      "catboost_contexto_off_cal": 3.767462,
+      "catboost_contexto_on_cal": 3.760114
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101237,
+      "posicao": "ATA",
+      "real": -0.3,
+      "catboost_contexto_off": 0.002587,
+      "catboost_contexto_on": 0.00274,
+      "catboost_contexto_off_cal": 2.936181,
+      "catboost_contexto_on_cal": 2.977103
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101319,
+      "posicao": "LAT",
+      "real": 8.5,
+      "catboost_contexto_off": 1.791611,
+      "catboost_contexto_on": 1.707423,
+      "catboost_contexto_off_cal": 4.7925,
+      "catboost_contexto_on_cal": 4.765495
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101393,
+      "posicao": "ZAG",
+      "real": 1.5,
+      "catboost_contexto_off": 0.832459,
+      "catboost_contexto_on": 1.244503,
+      "catboost_contexto_off_cal": 3.497761,
+      "catboost_contexto_on_cal": 3.885304
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101405,
+      "posicao": "MEI",
+      "real": 0.1,
+      "catboost_contexto_off": 1.523791,
+      "catboost_contexto_on": 1.646627,
+      "catboost_contexto_off_cal": 3.282575,
+      "catboost_contexto_on_cal": 3.380165
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101597,
+      "posicao": "LAT",
+      "real": 16.4,
+      "catboost_contexto_off": 1.291555,
+      "catboost_contexto_on": 1.222262,
+      "catboost_contexto_off_cal": 4.292444,
+      "catboost_contexto_on_cal": 4.280334
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101708,
+      "posicao": "LAT",
+      "real": 6.5,
+      "catboost_contexto_off": 1.351168,
+      "catboost_contexto_on": 1.367737,
+      "catboost_contexto_off_cal": 4.352057,
+      "catboost_contexto_on_cal": 4.425809
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101715,
+      "posicao": "ATA",
+      "real": 11.2,
+      "catboost_contexto_off": 1.864054,
+      "catboost_contexto_on": 2.076759,
+      "catboost_contexto_off_cal": 4.797647,
+      "catboost_contexto_on_cal": 5.051123
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101820,
+      "posicao": "LAT",
+      "real": 0.0,
+      "catboost_contexto_off": 1.243277,
+      "catboost_contexto_on": 1.176483,
+      "catboost_contexto_off_cal": 4.244165,
+      "catboost_contexto_on_cal": 4.234555
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101960,
+      "posicao": "ATA",
+      "real": 16.6,
+      "catboost_contexto_off": 0.715169,
+      "catboost_contexto_on": 0.990834,
+      "catboost_contexto_off_cal": 3.648763,
+      "catboost_contexto_on_cal": 3.965197
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 101995,
+      "posicao": "ZAG",
+      "real": 3.2,
+      "catboost_contexto_off": 1.135643,
+      "catboost_contexto_on": 1.190392,
+      "catboost_contexto_off_cal": 3.800944,
+      "catboost_contexto_on_cal": 3.831194
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 102255,
+      "posicao": "MEI",
+      "real": 5.7,
+      "catboost_contexto_off": 1.208703,
+      "catboost_contexto_on": 1.191602,
+      "catboost_contexto_off_cal": 2.967488,
+      "catboost_contexto_on_cal": 2.925141
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 102256,
+      "posicao": "MEI",
+      "real": 0.2,
+      "catboost_contexto_off": 0.205405,
+      "catboost_contexto_on": 0.416589,
+      "catboost_contexto_off_cal": 1.96419,
+      "catboost_contexto_on_cal": 2.150128
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 102318,
+      "posicao": "LAT",
+      "real": 6.2,
+      "catboost_contexto_off": 1.449601,
+      "catboost_contexto_on": 1.427693,
+      "catboost_contexto_off_cal": 4.45049,
+      "catboost_contexto_on_cal": 4.485765
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 102340,
+      "posicao": "ZAG",
+      "real": -0.3,
+      "catboost_contexto_off": 1.037652,
+      "catboost_contexto_on": 1.277397,
+      "catboost_contexto_off_cal": 3.702954,
+      "catboost_contexto_on_cal": 3.918199
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 102877,
+      "posicao": "ATA",
+      "real": 3.5,
+      "catboost_contexto_off": 0.247,
+      "catboost_contexto_on": -0.081994,
+      "catboost_contexto_off_cal": 3.180593,
+      "catboost_contexto_on_cal": 2.89237
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 102911,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.368875,
+      "catboost_contexto_on": 1.421961,
+      "catboost_contexto_off_cal": 3.12766,
+      "catboost_contexto_on_cal": 3.155499
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 102928,
+      "posicao": "ATA",
+      "real": 4.1,
+      "catboost_contexto_off": 2.382656,
+      "catboost_contexto_on": 2.424801,
+      "catboost_contexto_off_cal": 5.316249,
+      "catboost_contexto_on_cal": 5.399165
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 102975,
+      "posicao": "LAT",
+      "real": -0.5,
+      "catboost_contexto_off": 1.897408,
+      "catboost_contexto_on": 2.018454,
+      "catboost_contexto_off_cal": 4.898297,
+      "catboost_contexto_on_cal": 5.076526
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 103295,
+      "posicao": "MEI",
+      "real": 3.5,
+      "catboost_contexto_off": 1.400483,
+      "catboost_contexto_on": 1.479636,
+      "catboost_contexto_off_cal": 3.159267,
+      "catboost_contexto_on_cal": 3.213175
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 103388,
+      "posicao": "MEI",
+      "real": 1.9,
+      "catboost_contexto_off": 1.950467,
+      "catboost_contexto_on": 1.84704,
+      "catboost_contexto_off_cal": 3.709252,
+      "catboost_contexto_on_cal": 3.580578
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 103523,
+      "posicao": "ZAG",
+      "real": 4.4,
+      "catboost_contexto_off": 1.433405,
+      "catboost_contexto_on": 1.431964,
+      "catboost_contexto_off_cal": 4.098706,
+      "catboost_contexto_on_cal": 4.072765
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 103767,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.580595,
+      "catboost_contexto_on": 1.716068,
+      "catboost_contexto_off_cal": 3.339379,
+      "catboost_contexto_on_cal": 3.449607
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 103967,
+      "posicao": "ATA",
+      "real": 2.0,
+      "catboost_contexto_off": 0.106439,
+      "catboost_contexto_on": 0.05429,
+      "catboost_contexto_off_cal": 3.040033,
+      "catboost_contexto_on_cal": 3.028654
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104084,
+      "posicao": "GOL",
+      "real": 5.8,
+      "catboost_contexto_off": 3.927494,
+      "catboost_contexto_on": 2.655467,
+      "catboost_contexto_off_cal": 5.657738,
+      "catboost_contexto_on_cal": 4.34458
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104085,
+      "posicao": "ZAG",
+      "real": 3.2,
+      "catboost_contexto_off": 1.187047,
+      "catboost_contexto_on": 2.012103,
+      "catboost_contexto_off_cal": 3.852348,
+      "catboost_contexto_on_cal": 4.652904
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104118,
+      "posicao": "GOL",
+      "real": 1.6,
+      "catboost_contexto_off": 2.927601,
+      "catboost_contexto_on": 3.75798,
+      "catboost_contexto_off_cal": 4.657845,
+      "catboost_contexto_on_cal": 5.447093
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104387,
+      "posicao": "ZAG",
+      "real": 2.0,
+      "catboost_contexto_off": 1.185292,
+      "catboost_contexto_on": 1.220935,
+      "catboost_contexto_off_cal": 3.850594,
+      "catboost_contexto_on_cal": 3.861737
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104470,
+      "posicao": "LAT",
+      "real": 0.0,
+      "catboost_contexto_off": 1.622643,
+      "catboost_contexto_on": 1.465047,
+      "catboost_contexto_off_cal": 4.623532,
+      "catboost_contexto_on_cal": 4.523119
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104519,
+      "posicao": "MEI",
+      "real": 4.4,
+      "catboost_contexto_off": 1.706587,
+      "catboost_contexto_on": 1.764952,
+      "catboost_contexto_off_cal": 3.465371,
+      "catboost_contexto_on_cal": 3.49849
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104649,
+      "posicao": "LAT",
+      "real": 2.7,
+      "catboost_contexto_off": 2.958543,
+      "catboost_contexto_on": 2.971743,
+      "catboost_contexto_off_cal": 5.959432,
+      "catboost_contexto_on_cal": 6.029815
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104693,
+      "posicao": "MEI",
+      "real": 0.1,
+      "catboost_contexto_off": 1.257127,
+      "catboost_contexto_on": 1.196512,
+      "catboost_contexto_off_cal": 3.015911,
+      "catboost_contexto_on_cal": 2.930051
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104783,
+      "posicao": "MEI",
+      "real": -3.3,
+      "catboost_contexto_off": 1.703703,
+      "catboost_contexto_on": 1.767802,
+      "catboost_contexto_off_cal": 3.462487,
+      "catboost_contexto_on_cal": 3.50134
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 104811,
+      "posicao": "MEI",
+      "real": 3.0,
+      "catboost_contexto_off": 1.194285,
+      "catboost_contexto_on": 1.120348,
+      "catboost_contexto_off_cal": 2.953069,
+      "catboost_contexto_on_cal": 2.853886
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105048,
+      "posicao": "ATA",
+      "real": 0.3,
+      "catboost_contexto_off": 1.210931,
+      "catboost_contexto_on": 0.819559,
+      "catboost_contexto_off_cal": 4.144524,
+      "catboost_contexto_on_cal": 3.793923
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105089,
+      "posicao": "ATA",
+      "real": 3.0,
+      "catboost_contexto_off": -0.002916,
+      "catboost_contexto_on": 0.204516,
+      "catboost_contexto_off_cal": 2.930677,
+      "catboost_contexto_on_cal": 3.178879
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105157,
+      "posicao": "MEI",
+      "real": 3.5,
+      "catboost_contexto_off": 1.663004,
+      "catboost_contexto_on": 1.775073,
+      "catboost_contexto_off_cal": 3.421788,
+      "catboost_contexto_on_cal": 3.508611
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105213,
+      "posicao": "LAT",
+      "real": 3.7,
+      "catboost_contexto_off": 1.365024,
+      "catboost_contexto_on": 1.231148,
+      "catboost_contexto_off_cal": 4.365913,
+      "catboost_contexto_on_cal": 4.28922
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105300,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.682424,
+      "catboost_contexto_on": 1.711446,
+      "catboost_contexto_off_cal": 4.347725,
+      "catboost_contexto_on_cal": 4.352248
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105436,
+      "posicao": "MEI",
+      "real": 1.8,
+      "catboost_contexto_off": 1.660719,
+      "catboost_contexto_on": 1.76399,
+      "catboost_contexto_off_cal": 3.419503,
+      "catboost_contexto_on_cal": 3.497528
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105563,
+      "posicao": "ATA",
+      "real": 5.2,
+      "catboost_contexto_off": 1.481134,
+      "catboost_contexto_on": 1.353927,
+      "catboost_contexto_off_cal": 4.414728,
+      "catboost_contexto_on_cal": 4.32829
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105584,
+      "posicao": "LAT",
+      "real": 0.0,
+      "catboost_contexto_off": 1.161351,
+      "catboost_contexto_on": 1.106999,
+      "catboost_contexto_off_cal": 4.16224,
+      "catboost_contexto_on_cal": 4.165071
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105647,
+      "posicao": "MEI",
+      "real": 2.2,
+      "catboost_contexto_off": 0.190746,
+      "catboost_contexto_on": 0.660851,
+      "catboost_contexto_off_cal": 1.94953,
+      "catboost_contexto_on_cal": 2.394389
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105901,
+      "posicao": "MEI",
+      "real": 0.3,
+      "catboost_contexto_off": 1.124015,
+      "catboost_contexto_on": 1.158258,
+      "catboost_contexto_off_cal": 2.882799,
+      "catboost_contexto_on_cal": 2.891797
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 105903,
+      "posicao": "MEI",
+      "real": 2.8,
+      "catboost_contexto_off": 0.617716,
+      "catboost_contexto_on": 0.522116,
+      "catboost_contexto_off_cal": 2.3765,
+      "catboost_contexto_on_cal": 2.255655
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 106202,
+      "posicao": "MEI",
+      "real": 2.0,
+      "catboost_contexto_off": 1.787137,
+      "catboost_contexto_on": 1.910564,
+      "catboost_contexto_off_cal": 3.545921,
+      "catboost_contexto_on_cal": 3.644103
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 106323,
+      "posicao": "MEI",
+      "real": 2.7,
+      "catboost_contexto_off": 0.909028,
+      "catboost_contexto_on": 0.776668,
+      "catboost_contexto_off_cal": 2.667812,
+      "catboost_contexto_on_cal": 2.510206
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 106708,
+      "posicao": "LAT",
+      "real": 4.1,
+      "catboost_contexto_off": 1.203078,
+      "catboost_contexto_on": 1.186415,
+      "catboost_contexto_off_cal": 4.203967,
+      "catboost_contexto_on_cal": 4.244487
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 106822,
+      "posicao": "MEI",
+      "real": 2.3,
+      "catboost_contexto_off": 1.527845,
+      "catboost_contexto_on": 1.648357,
+      "catboost_contexto_off_cal": 3.28663,
+      "catboost_contexto_on_cal": 3.381896
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 106950,
+      "posicao": "LAT",
+      "real": -0.3,
+      "catboost_contexto_off": 1.542131,
+      "catboost_contexto_on": 1.419139,
+      "catboost_contexto_off_cal": 4.54302,
+      "catboost_contexto_on_cal": 4.47721
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 107093,
+      "posicao": "LAT",
+      "real": 1.7,
+      "catboost_contexto_off": 1.115233,
+      "catboost_contexto_on": 1.449813,
+      "catboost_contexto_off_cal": 4.116122,
+      "catboost_contexto_on_cal": 4.507885
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 107203,
+      "posicao": "MEI",
+      "real": 10.1,
+      "catboost_contexto_off": 1.409125,
+      "catboost_contexto_on": 1.421489,
+      "catboost_contexto_off_cal": 3.167909,
+      "catboost_contexto_on_cal": 3.155027
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 107231,
+      "posicao": "MEI",
+      "real": 2.3,
+      "catboost_contexto_off": 1.861331,
+      "catboost_contexto_on": 1.91695,
+      "catboost_contexto_off_cal": 3.620115,
+      "catboost_contexto_on_cal": 3.650489
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 107256,
+      "posicao": "MEI",
+      "real": -1.3,
+      "catboost_contexto_off": 0.924322,
+      "catboost_contexto_on": 0.48899,
+      "catboost_contexto_off_cal": 2.683106,
+      "catboost_contexto_on_cal": 2.222529
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 107873,
+      "posicao": "MEI",
+      "real": 3.7,
+      "catboost_contexto_off": 1.715131,
+      "catboost_contexto_on": 1.938691,
+      "catboost_contexto_off_cal": 3.473916,
+      "catboost_contexto_on_cal": 3.67223
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 107989,
+      "posicao": "ATA",
+      "real": 2.0,
+      "catboost_contexto_off": 0.575895,
+      "catboost_contexto_on": 0.6996,
+      "catboost_contexto_off_cal": 3.509489,
+      "catboost_contexto_on_cal": 3.673963
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 108133,
+      "posicao": "ATA",
+      "real": 0.7,
+      "catboost_contexto_off": -0.009983,
+      "catboost_contexto_on": -0.009571,
+      "catboost_contexto_off_cal": 2.92361,
+      "catboost_contexto_on_cal": 2.964792
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 108713,
+      "posicao": "ATA",
+      "real": 16.9,
+      "catboost_contexto_off": 0.012483,
+      "catboost_contexto_on": -0.052706,
+      "catboost_contexto_off_cal": 2.946077,
+      "catboost_contexto_on_cal": 2.921658
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 109096,
+      "posicao": "ATA",
+      "real": 9.3,
+      "catboost_contexto_off": 1.882961,
+      "catboost_contexto_on": 1.816632,
+      "catboost_contexto_off_cal": 4.816554,
+      "catboost_contexto_on_cal": 4.790996
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 109127,
+      "posicao": "ZAG",
+      "real": 5.7,
+      "catboost_contexto_off": 0.766869,
+      "catboost_contexto_on": 1.19901,
+      "catboost_contexto_off_cal": 3.432171,
+      "catboost_contexto_on_cal": 3.839811
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 109401,
+      "posicao": "ATA",
+      "real": 4.8,
+      "catboost_contexto_off": 0.696589,
+      "catboost_contexto_on": 1.010379,
+      "catboost_contexto_off_cal": 3.630182,
+      "catboost_contexto_on_cal": 3.984742
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 109461,
+      "posicao": "MEI",
+      "real": 0.4,
+      "catboost_contexto_off": 0.180845,
+      "catboost_contexto_on": 0.4249,
+      "catboost_contexto_off_cal": 1.939629,
+      "catboost_contexto_on_cal": 2.158439
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 109573,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.074058,
+      "catboost_contexto_on": 1.317286,
+      "catboost_contexto_off_cal": 2.832843,
+      "catboost_contexto_on_cal": 3.050824
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 109987,
+      "posicao": "MEI",
+      "real": 2.7,
+      "catboost_contexto_off": 1.695213,
+      "catboost_contexto_on": 1.688642,
+      "catboost_contexto_off_cal": 3.453997,
+      "catboost_contexto_on_cal": 3.422181
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 110510,
+      "posicao": "LAT",
+      "real": 2.9,
+      "catboost_contexto_off": 1.882236,
+      "catboost_contexto_on": 1.430627,
+      "catboost_contexto_off_cal": 4.883125,
+      "catboost_contexto_on_cal": 4.488698
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 110598,
+      "posicao": "ATA",
+      "real": 2.0,
+      "catboost_contexto_off": 1.006407,
+      "catboost_contexto_on": 0.61721,
+      "catboost_contexto_off_cal": 3.94,
+      "catboost_contexto_on_cal": 3.591573
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 110668,
+      "posicao": "LAT",
+      "real": 3.7,
+      "catboost_contexto_off": 2.91624,
+      "catboost_contexto_on": 2.599098,
+      "catboost_contexto_off_cal": 5.917129,
+      "catboost_contexto_on_cal": 5.65717
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 110698,
+      "posicao": "GOL",
+      "real": 5.8,
+      "catboost_contexto_off": 2.456244,
+      "catboost_contexto_on": 2.761736,
+      "catboost_contexto_off_cal": 4.186488,
+      "catboost_contexto_on_cal": 4.450849
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 110750,
+      "posicao": "ZAG",
+      "real": 9.7,
+      "catboost_contexto_off": 1.218885,
+      "catboost_contexto_on": 1.325523,
+      "catboost_contexto_off_cal": 3.884187,
+      "catboost_contexto_on_cal": 3.966325
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 111246,
+      "posicao": "ZAG",
+      "real": 9.5,
+      "catboost_contexto_off": 1.206358,
+      "catboost_contexto_on": 1.183264,
+      "catboost_contexto_off_cal": 3.87166,
+      "catboost_contexto_on_cal": 3.824066
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 111760,
+      "posicao": "MEI",
+      "real": 2.1,
+      "catboost_contexto_off": 1.300919,
+      "catboost_contexto_on": 1.238297,
+      "catboost_contexto_off_cal": 3.059703,
+      "catboost_contexto_on_cal": 2.971835
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 111831,
+      "posicao": "ATA",
+      "real": 0.4,
+      "catboost_contexto_off": 0.60248,
+      "catboost_contexto_on": 0.63192,
+      "catboost_contexto_off_cal": 3.536073,
+      "catboost_contexto_on_cal": 3.606283
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 112017,
+      "posicao": "MEI",
+      "real": 3.2,
+      "catboost_contexto_off": 1.216562,
+      "catboost_contexto_on": 1.298612,
+      "catboost_contexto_off_cal": 2.975347,
+      "catboost_contexto_on_cal": 3.032151
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 112576,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.430788,
+      "catboost_contexto_on": 1.423011,
+      "catboost_contexto_off_cal": 3.189572,
+      "catboost_contexto_on_cal": 3.156549
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 112863,
+      "posicao": "ATA",
+      "real": 0.5,
+      "catboost_contexto_off": 0.296265,
+      "catboost_contexto_on": 0.482646,
+      "catboost_contexto_off_cal": 3.229859,
+      "catboost_contexto_on_cal": 3.457009
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 112886,
+      "posicao": "ATA",
+      "real": 5.2,
+      "catboost_contexto_off": 1.886569,
+      "catboost_contexto_on": 2.033806,
+      "catboost_contexto_off_cal": 4.820162,
+      "catboost_contexto_on_cal": 5.008169
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 113103,
+      "posicao": "ATA",
+      "real": 5.6,
+      "catboost_contexto_off": 0.880863,
+      "catboost_contexto_on": 0.954643,
+      "catboost_contexto_off_cal": 3.814457,
+      "catboost_contexto_on_cal": 3.929006
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 113113,
+      "posicao": "LAT",
+      "real": 3.0,
+      "catboost_contexto_off": 2.479075,
+      "catboost_contexto_on": 2.162874,
+      "catboost_contexto_off_cal": 5.479964,
+      "catboost_contexto_on_cal": 5.220946
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 113158,
+      "posicao": "ATA",
+      "real": 1.8,
+      "catboost_contexto_off": 0.313744,
+      "catboost_contexto_on": 0.346143,
+      "catboost_contexto_off_cal": 3.247338,
+      "catboost_contexto_on_cal": 3.320506
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 113359,
+      "posicao": "MEI",
+      "real": 4.9,
+      "catboost_contexto_off": 1.61312,
+      "catboost_contexto_on": 1.590495,
+      "catboost_contexto_off_cal": 3.371904,
+      "catboost_contexto_on_cal": 3.324033
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 113397,
+      "posicao": "ATA",
+      "real": 6.4,
+      "catboost_contexto_off": 2.195298,
+      "catboost_contexto_on": 2.108107,
+      "catboost_contexto_off_cal": 5.128892,
+      "catboost_contexto_on_cal": 5.082471
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 113690,
+      "posicao": "GOL",
+      "real": 1.9,
+      "catboost_contexto_off": 3.245663,
+      "catboost_contexto_on": 2.228929,
+      "catboost_contexto_off_cal": 4.975907,
+      "catboost_contexto_on_cal": 3.918042
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 114208,
+      "posicao": "ATA",
+      "real": 4.6,
+      "catboost_contexto_off": 0.124454,
+      "catboost_contexto_on": 0.250267,
+      "catboost_contexto_off_cal": 3.058048,
+      "catboost_contexto_on_cal": 3.22463
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 114323,
+      "posicao": "ATA",
+      "real": 1.0,
+      "catboost_contexto_off": 0.771517,
+      "catboost_contexto_on": 0.548106,
+      "catboost_contexto_off_cal": 3.705111,
+      "catboost_contexto_on_cal": 3.52247
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 114802,
+      "posicao": "ATA",
+      "real": 3.9,
+      "catboost_contexto_off": 0.857015,
+      "catboost_contexto_on": 1.102063,
+      "catboost_contexto_off_cal": 3.790609,
+      "catboost_contexto_on_cal": 4.076426
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 115537,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.460821,
+      "catboost_contexto_on": 1.180162,
+      "catboost_contexto_off_cal": 4.126122,
+      "catboost_contexto_on_cal": 3.820963
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 115986,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.681907,
+      "catboost_contexto_on": 1.624431,
+      "catboost_contexto_off_cal": 3.440692,
+      "catboost_contexto_on_cal": 3.357969
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 116065,
+      "posicao": "LAT",
+      "real": 5.9,
+      "catboost_contexto_off": 3.263935,
+      "catboost_contexto_on": 2.932303,
+      "catboost_contexto_off_cal": 6.264824,
+      "catboost_contexto_on_cal": 5.990375
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 116066,
+      "posicao": "ATA",
+      "real": 0.0,
+      "catboost_contexto_off": -0.031515,
+      "catboost_contexto_on": -0.091142,
+      "catboost_contexto_off_cal": 2.902078,
+      "catboost_contexto_on_cal": 2.883221
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 116128,
+      "posicao": "GOL",
+      "real": 7.1,
+      "catboost_contexto_off": 2.770477,
+      "catboost_contexto_on": 3.390028,
+      "catboost_contexto_off_cal": 4.500721,
+      "catboost_contexto_on_cal": 5.079142
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 116447,
+      "posicao": "MEI",
+      "real": 0.5,
+      "catboost_contexto_off": 1.434432,
+      "catboost_contexto_on": 1.401024,
+      "catboost_contexto_off_cal": 3.193217,
+      "catboost_contexto_on_cal": 3.134562
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 116461,
+      "posicao": "LAT",
+      "real": -0.8,
+      "catboost_contexto_off": 1.659836,
+      "catboost_contexto_on": 1.560372,
+      "catboost_contexto_off_cal": 4.660725,
+      "catboost_contexto_on_cal": 4.618444
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 116706,
+      "posicao": "ATA",
+      "real": 2.9,
+      "catboost_contexto_off": 0.460618,
+      "catboost_contexto_on": 0.479358,
+      "catboost_contexto_off_cal": 3.394212,
+      "catboost_contexto_on_cal": 3.453722
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 117330,
+      "posicao": "ZAG",
+      "real": -3.0,
+      "catboost_contexto_off": 1.483951,
+      "catboost_contexto_on": 1.204975,
+      "catboost_contexto_off_cal": 4.149253,
+      "catboost_contexto_on_cal": 3.845777
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 117404,
+      "posicao": "GOL",
+      "real": 2.9,
+      "catboost_contexto_off": 2.672634,
+      "catboost_contexto_on": 2.693609,
+      "catboost_contexto_off_cal": 4.402878,
+      "catboost_contexto_on_cal": 4.382722
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 117909,
+      "posicao": "ATA",
+      "real": 9.1,
+      "catboost_contexto_off": 0.433524,
+      "catboost_contexto_on": 0.523895,
+      "catboost_contexto_off_cal": 3.367118,
+      "catboost_contexto_on_cal": 3.498258
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 117930,
+      "posicao": "ATA",
+      "real": -1.3,
+      "catboost_contexto_off": 0.407469,
+      "catboost_contexto_on": 0.398825,
+      "catboost_contexto_off_cal": 3.341063,
+      "catboost_contexto_on_cal": 3.373188
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 120433,
+      "posicao": "LAT",
+      "real": 1.2,
+      "catboost_contexto_off": 1.440492,
+      "catboost_contexto_on": 1.436146,
+      "catboost_contexto_off_cal": 4.441381,
+      "catboost_contexto_on_cal": 4.494218
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 122121,
+      "posicao": "ATA",
+      "real": 3.5,
+      "catboost_contexto_off": 0.607153,
+      "catboost_contexto_on": 0.737685,
+      "catboost_contexto_off_cal": 3.540746,
+      "catboost_contexto_on_cal": 3.712048
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 122390,
+      "posicao": "LAT",
+      "real": 6.5,
+      "catboost_contexto_off": 1.229488,
+      "catboost_contexto_on": 1.378942,
+      "catboost_contexto_off_cal": 4.230377,
+      "catboost_contexto_on_cal": 4.437014
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 122573,
+      "posicao": "ATA",
+      "real": 1.6,
+      "catboost_contexto_off": 1.157274,
+      "catboost_contexto_on": 1.394913,
+      "catboost_contexto_off_cal": 4.090867,
+      "catboost_contexto_on_cal": 4.369276
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 122670,
+      "posicao": "LAT",
+      "real": 9.7,
+      "catboost_contexto_off": 1.740437,
+      "catboost_contexto_on": 1.886272,
+      "catboost_contexto_off_cal": 4.741326,
+      "catboost_contexto_on_cal": 4.944344
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 123016,
+      "posicao": "MEI",
+      "real": 12.4,
+      "catboost_contexto_off": 0.307504,
+      "catboost_contexto_on": 0.293263,
+      "catboost_contexto_off_cal": 2.066289,
+      "catboost_contexto_on_cal": 2.026802
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 123101,
+      "posicao": "ATA",
+      "real": 15.7,
+      "catboost_contexto_off": 0.434872,
+      "catboost_contexto_on": 0.402505,
+      "catboost_contexto_off_cal": 3.368466,
+      "catboost_contexto_on_cal": 3.376868
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 123433,
+      "posicao": "MEI",
+      "real": 1.2,
+      "catboost_contexto_off": 1.122004,
+      "catboost_contexto_on": 1.339484,
+      "catboost_contexto_off_cal": 2.880788,
+      "catboost_contexto_on_cal": 3.073022
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 123445,
+      "posicao": "ZAG",
+      "real": 0.8,
+      "catboost_contexto_off": 1.257082,
+      "catboost_contexto_on": 1.123615,
+      "catboost_contexto_off_cal": 3.922384,
+      "catboost_contexto_on_cal": 3.764417
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 123738,
+      "posicao": "ATA",
+      "real": 0.5,
+      "catboost_contexto_off": 0.00211,
+      "catboost_contexto_on": 0.059735,
+      "catboost_contexto_off_cal": 2.935704,
+      "catboost_contexto_on_cal": 3.034099
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 123795,
+      "posicao": "ATA",
+      "real": 0.0,
+      "catboost_contexto_off": -0.033188,
+      "catboost_contexto_on": 0.074584,
+      "catboost_contexto_off_cal": 2.900405,
+      "catboost_contexto_on_cal": 3.048948
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 124239,
+      "posicao": "ATA",
+      "real": 2.3,
+      "catboost_contexto_off": -0.028492,
+      "catboost_contexto_on": 0.194175,
+      "catboost_contexto_off_cal": 2.905101,
+      "catboost_contexto_on_cal": 3.168539
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 124264,
+      "posicao": "GOL",
+      "real": 0.2,
+      "catboost_contexto_off": 2.366318,
+      "catboost_contexto_on": 2.108334,
+      "catboost_contexto_off_cal": 4.096562,
+      "catboost_contexto_on_cal": 3.797447
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 124424,
+      "posicao": "ATA",
+      "real": 6.9,
+      "catboost_contexto_off": 0.139181,
+      "catboost_contexto_on": 0.559001,
+      "catboost_contexto_off_cal": 3.072775,
+      "catboost_contexto_on_cal": 3.533365
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 124526,
+      "posicao": "LAT",
+      "real": 5.5,
+      "catboost_contexto_off": 2.650527,
+      "catboost_contexto_on": 4.162483,
+      "catboost_contexto_off_cal": 5.651416,
+      "catboost_contexto_on_cal": 7.220555
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 124552,
+      "posicao": "MEI",
+      "real": 1.6,
+      "catboost_contexto_off": 1.81038,
+      "catboost_contexto_on": 1.688979,
+      "catboost_contexto_off_cal": 3.569165,
+      "catboost_contexto_on_cal": 3.422518
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 124912,
+      "posicao": "ZAG",
+      "real": 5.7,
+      "catboost_contexto_off": 1.516804,
+      "catboost_contexto_on": 1.17716,
+      "catboost_contexto_off_cal": 4.182105,
+      "catboost_contexto_on_cal": 3.817961
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 125803,
+      "posicao": "GOL",
+      "real": 11.5,
+      "catboost_contexto_off": 3.351466,
+      "catboost_contexto_on": 3.958989,
+      "catboost_contexto_off_cal": 5.081711,
+      "catboost_contexto_on_cal": 5.648102
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 125926,
+      "posicao": "MEI",
+      "real": 7.3,
+      "catboost_contexto_off": 1.39665,
+      "catboost_contexto_on": 1.487944,
+      "catboost_contexto_off_cal": 3.155434,
+      "catboost_contexto_on_cal": 3.221483
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 126182,
+      "posicao": "MEI",
+      "real": -0.3,
+      "catboost_contexto_off": 0.496642,
+      "catboost_contexto_on": 0.751631,
+      "catboost_contexto_off_cal": 2.255426,
+      "catboost_contexto_on_cal": 2.48517
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 127871,
+      "posicao": "ATA",
+      "real": 12.2,
+      "catboost_contexto_off": 0.967174,
+      "catboost_contexto_on": 1.01667,
+      "catboost_contexto_off_cal": 3.900768,
+      "catboost_contexto_on_cal": 3.991033
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 128431,
+      "posicao": "MEI",
+      "real": 9.9,
+      "catboost_contexto_off": 1.027195,
+      "catboost_contexto_on": 0.747376,
+      "catboost_contexto_off_cal": 2.78598,
+      "catboost_contexto_on_cal": 2.480914
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 129663,
+      "posicao": "ATA",
+      "real": 0.5,
+      "catboost_contexto_off": 4.9e-05,
+      "catboost_contexto_on": 0.021041,
+      "catboost_contexto_off_cal": 2.933642,
+      "catboost_contexto_on_cal": 2.995405
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 130048,
+      "posicao": "ZAG",
+      "real": 4.9,
+      "catboost_contexto_off": 1.397337,
+      "catboost_contexto_on": 1.622195,
+      "catboost_contexto_off_cal": 4.062639,
+      "catboost_contexto_on_cal": 4.262996
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 130209,
+      "posicao": "ATA",
+      "real": 17.6,
+      "catboost_contexto_off": 0.944522,
+      "catboost_contexto_on": 0.530856,
+      "catboost_contexto_off_cal": 3.878116,
+      "catboost_contexto_on_cal": 3.505219
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 130307,
+      "posicao": "ZAG",
+      "real": 11.8,
+      "catboost_contexto_off": 2.10064,
+      "catboost_contexto_on": 1.902482,
+      "catboost_contexto_off_cal": 4.765942,
+      "catboost_contexto_on_cal": 4.543284
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 130525,
+      "posicao": "LAT",
+      "real": 12.6,
+      "catboost_contexto_off": 2.780966,
+      "catboost_contexto_on": 2.673316,
+      "catboost_contexto_off_cal": 5.781855,
+      "catboost_contexto_on_cal": 5.731388
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 130806,
+      "posicao": "ZAG",
+      "real": 14.0,
+      "catboost_contexto_off": 1.707373,
+      "catboost_contexto_on": 1.931651,
+      "catboost_contexto_off_cal": 4.372675,
+      "catboost_contexto_on_cal": 4.572453
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 130843,
+      "posicao": "ZAG",
+      "real": 2.0,
+      "catboost_contexto_off": 1.541372,
+      "catboost_contexto_on": 1.641473,
+      "catboost_contexto_off_cal": 4.206674,
+      "catboost_contexto_on_cal": 4.282275
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 131967,
+      "posicao": "ATA",
+      "real": 1.8,
+      "catboost_contexto_off": 0.503393,
+      "catboost_contexto_on": 0.533013,
+      "catboost_contexto_off_cal": 3.436986,
+      "catboost_contexto_on_cal": 3.507377
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 132071,
+      "posicao": "ATA",
+      "real": 1.2,
+      "catboost_contexto_off": 0.594132,
+      "catboost_contexto_on": 0.711554,
+      "catboost_contexto_off_cal": 3.527725,
+      "catboost_contexto_on_cal": 3.685918
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 132580,
+      "posicao": "ATA",
+      "real": 0.5,
+      "catboost_contexto_off": 0.424695,
+      "catboost_contexto_on": 0.403549,
+      "catboost_contexto_off_cal": 3.358288,
+      "catboost_contexto_on_cal": 3.377912
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 133679,
+      "posicao": "ZAG",
+      "real": 4.7,
+      "catboost_contexto_off": 1.089966,
+      "catboost_contexto_on": 1.502288,
+      "catboost_contexto_off_cal": 3.755267,
+      "catboost_contexto_on_cal": 4.143089
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 136955,
+      "posicao": "ATA",
+      "real": 0.2,
+      "catboost_contexto_off": 0.116167,
+      "catboost_contexto_on": 0.037342,
+      "catboost_contexto_off_cal": 3.049761,
+      "catboost_contexto_on_cal": 3.011705
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 138941,
+      "posicao": "ATA",
+      "real": 2.7,
+      "catboost_contexto_off": -0.126285,
+      "catboost_contexto_on": -0.146743,
+      "catboost_contexto_off_cal": 2.807309,
+      "catboost_contexto_on_cal": 2.82762
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 140438,
+      "posicao": "MEI",
+      "real": -0.1,
+      "catboost_contexto_off": 1.20113,
+      "catboost_contexto_on": 1.222853,
+      "catboost_contexto_off_cal": 2.959915,
+      "catboost_contexto_on_cal": 2.956392
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 140484,
+      "posicao": "ATA",
+      "real": 9.1,
+      "catboost_contexto_off": -0.023762,
+      "catboost_contexto_on": -0.023619,
+      "catboost_contexto_off_cal": 2.909832,
+      "catboost_contexto_on_cal": 2.950744
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 141160,
+      "posicao": "MEI",
+      "real": 3.9,
+      "catboost_contexto_off": 1.754716,
+      "catboost_contexto_on": 1.716795,
+      "catboost_contexto_off_cal": 3.5135,
+      "catboost_contexto_on_cal": 3.450334
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 141339,
+      "posicao": "ATA",
+      "real": 1.2,
+      "catboost_contexto_off": 0.145018,
+      "catboost_contexto_on": 0.19301,
+      "catboost_contexto_off_cal": 3.078612,
+      "catboost_contexto_on_cal": 3.167373
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 141344,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.570349,
+      "catboost_contexto_on": 1.5761,
+      "catboost_contexto_off_cal": 3.329133,
+      "catboost_contexto_on_cal": 3.309638
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 141609,
+      "posicao": "ATA",
+      "real": 1.5,
+      "catboost_contexto_off": 0.295744,
+      "catboost_contexto_on": 0.414132,
+      "catboost_contexto_off_cal": 3.229338,
+      "catboost_contexto_on_cal": 3.388496
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 141754,
+      "posicao": "MEI",
+      "real": 0.9,
+      "catboost_contexto_off": 1.777346,
+      "catboost_contexto_on": 1.747869,
+      "catboost_contexto_off_cal": 3.53613,
+      "catboost_contexto_on_cal": 3.481407
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 142004,
+      "posicao": "ATA",
+      "real": 9.5,
+      "catboost_contexto_off": 1.307408,
+      "catboost_contexto_on": 0.740804,
+      "catboost_contexto_off_cal": 4.241001,
+      "catboost_contexto_on_cal": 3.715167
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 142086,
+      "posicao": "ATA",
+      "real": 1.5,
+      "catboost_contexto_off": 0.188434,
+      "catboost_contexto_on": 0.185719,
+      "catboost_contexto_off_cal": 3.122028,
+      "catboost_contexto_on_cal": 3.160082
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 142890,
+      "posicao": "MEI",
+      "real": 3.2,
+      "catboost_contexto_off": 1.280012,
+      "catboost_contexto_on": 1.339261,
+      "catboost_contexto_off_cal": 3.038796,
+      "catboost_contexto_on_cal": 3.072799
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 143153,
+      "posicao": "ATA",
+      "real": 20.2,
+      "catboost_contexto_off": 1.805407,
+      "catboost_contexto_on": 1.685005,
+      "catboost_contexto_off_cal": 4.739,
+      "catboost_contexto_on_cal": 4.659369
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 144255,
+      "posicao": "ZAG",
+      "real": -1.3,
+      "catboost_contexto_off": 1.147535,
+      "catboost_contexto_on": 1.333661,
+      "catboost_contexto_off_cal": 3.812836,
+      "catboost_contexto_on_cal": 3.974463
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 145404,
+      "posicao": "LAT",
+      "real": 1.1,
+      "catboost_contexto_off": 1.437156,
+      "catboost_contexto_on": 1.889618,
+      "catboost_contexto_off_cal": 4.438045,
+      "catboost_contexto_on_cal": 4.94769
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 146430,
+      "posicao": "ZAG",
+      "real": -0.3,
+      "catboost_contexto_off": 1.463844,
+      "catboost_contexto_on": 1.343441,
+      "catboost_contexto_off_cal": 4.129145,
+      "catboost_contexto_on_cal": 3.984242
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 146623,
+      "posicao": "MEI",
+      "real": 0.8,
+      "catboost_contexto_off": -0.020377,
+      "catboost_contexto_on": 0.46303,
+      "catboost_contexto_off_cal": 1.738408,
+      "catboost_contexto_on_cal": 2.196568
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 147202,
+      "posicao": "ATA",
+      "real": -0.3,
+      "catboost_contexto_off": 0.002672,
+      "catboost_contexto_on": 0.00274,
+      "catboost_contexto_off_cal": 2.936266,
+      "catboost_contexto_on_cal": 2.977104
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 148125,
+      "posicao": "LAT",
+      "real": 7.0,
+      "catboost_contexto_off": 1.419974,
+      "catboost_contexto_on": 1.287004,
+      "catboost_contexto_off_cal": 4.420863,
+      "catboost_contexto_on_cal": 4.345076
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 148215,
+      "posicao": "MEI",
+      "real": 4.7,
+      "catboost_contexto_off": 1.683264,
+      "catboost_contexto_on": 1.677739,
+      "catboost_contexto_off_cal": 3.442048,
+      "catboost_contexto_on_cal": 3.411277
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 150197,
+      "posicao": "ZAG",
+      "real": 0.7,
+      "catboost_contexto_off": 1.293453,
+      "catboost_contexto_on": 1.618137,
+      "catboost_contexto_off_cal": 3.958755,
+      "catboost_contexto_on_cal": 4.258939
+    },
+    {
+      "rodada": 36,
+      "atleta_id": 151120,
+      "posicao": "ATA",
+      "real": 8.0,
+      "catboost_contexto_off": -0.006416,
+      "catboost_contexto_on": -0.019439,
+      "catboost_contexto_off_cal": 2.927177,
+      "catboost_contexto_on_cal": 2.954924
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 39656,
+      "posicao": "MEI",
+      "real": -1.3,
+      "catboost_contexto_off": 1.685804,
+      "catboost_contexto_on": 1.68422,
+      "catboost_contexto_off_cal": 3.313177,
+      "catboost_contexto_on_cal": 3.273864
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 42222,
+      "posicao": "ATA",
+      "real": 0.0,
+      "catboost_contexto_off": 0.002834,
+      "catboost_contexto_on": 0.035695,
+      "catboost_contexto_off_cal": 3.210559,
+      "catboost_contexto_on_cal": 3.275766
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 51413,
+      "posicao": "GOL",
+      "real": 11.5,
+      "catboost_contexto_off": 4.374224,
+      "catboost_contexto_on": 3.690361,
+      "catboost_contexto_off_cal": 6.081818,
+      "catboost_contexto_on_cal": 5.360832
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 51772,
+      "posicao": "MEI",
+      "real": -0.3,
+      "catboost_contexto_off": 0.950138,
+      "catboost_contexto_on": 1.222606,
+      "catboost_contexto_off_cal": 2.577511,
+      "catboost_contexto_on_cal": 2.812251
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 63007,
+      "posicao": "MEI",
+      "real": 21.9,
+      "catboost_contexto_off": 1.38373,
+      "catboost_contexto_on": 1.287168,
+      "catboost_contexto_off_cal": 3.011103,
+      "catboost_contexto_on_cal": 2.876812
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 63289,
+      "posicao": "MEI",
+      "real": 0.5,
+      "catboost_contexto_off": 0.011364,
+      "catboost_contexto_on": 0.128968,
+      "catboost_contexto_off_cal": 1.638737,
+      "catboost_contexto_on_cal": 1.718612
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 68685,
+      "posicao": "MEI",
+      "real": 4.8,
+      "catboost_contexto_off": 1.814245,
+      "catboost_contexto_on": 1.787303,
+      "catboost_contexto_off_cal": 3.441618,
+      "catboost_contexto_on_cal": 3.376947
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 68708,
+      "posicao": "MEI",
+      "real": 11.0,
+      "catboost_contexto_off": 0.064019,
+      "catboost_contexto_on": 0.154496,
+      "catboost_contexto_off_cal": 1.691391,
+      "catboost_contexto_on_cal": 1.74414
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 68899,
+      "posicao": "MEI",
+      "real": 0.7,
+      "catboost_contexto_off": 1.971915,
+      "catboost_contexto_on": 1.919324,
+      "catboost_contexto_off_cal": 3.599288,
+      "catboost_contexto_on_cal": 3.508968
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 68952,
+      "posicao": "ATA",
+      "real": 2.8,
+      "catboost_contexto_off": 0.336177,
+      "catboost_contexto_on": 0.368643,
+      "catboost_contexto_off_cal": 3.543902,
+      "catboost_contexto_on_cal": 3.608715
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 70944,
+      "posicao": "MEI",
+      "real": 5.0,
+      "catboost_contexto_off": 0.338566,
+      "catboost_contexto_on": 0.407021,
+      "catboost_contexto_off_cal": 1.965939,
+      "catboost_contexto_on_cal": 1.996665
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 71123,
+      "posicao": "MEI",
+      "real": 4.0,
+      "catboost_contexto_off": 1.784516,
+      "catboost_contexto_on": 1.752181,
+      "catboost_contexto_off_cal": 3.411889,
+      "catboost_contexto_on_cal": 3.341826
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 71536,
+      "posicao": "MEI",
+      "real": 4.5,
+      "catboost_contexto_off": 1.781277,
+      "catboost_contexto_on": 1.798331,
+      "catboost_contexto_off_cal": 3.40865,
+      "catboost_contexto_on_cal": 3.387975
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 71631,
+      "posicao": "GOL",
+      "real": -0.4,
+      "catboost_contexto_off": 4.449637,
+      "catboost_contexto_on": 4.259203,
+      "catboost_contexto_off_cal": 6.157231,
+      "catboost_contexto_on_cal": 5.929675
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 72018,
+      "posicao": "GOL",
+      "real": 2.1,
+      "catboost_contexto_off": 2.899961,
+      "catboost_contexto_on": 3.356292,
+      "catboost_contexto_off_cal": 4.607555,
+      "catboost_contexto_on_cal": 5.026764
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 72294,
+      "posicao": "GOL",
+      "real": 0.6,
+      "catboost_contexto_off": 2.938495,
+      "catboost_contexto_on": 2.408394,
+      "catboost_contexto_off_cal": 4.646089,
+      "catboost_contexto_on_cal": 4.078865
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 72460,
+      "posicao": "MEI",
+      "real": 0.6,
+      "catboost_contexto_off": 1.715134,
+      "catboost_contexto_on": 1.63148,
+      "catboost_contexto_off_cal": 3.342506,
+      "catboost_contexto_on_cal": 3.221124
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 72493,
+      "posicao": "LAT",
+      "real": 14.4,
+      "catboost_contexto_off": 1.346688,
+      "catboost_contexto_on": 1.375053,
+      "catboost_contexto_off_cal": 4.022231,
+      "catboost_contexto_on_cal": 4.094523
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 72951,
+      "posicao": "ZAG",
+      "real": 3.7,
+      "catboost_contexto_off": 1.190102,
+      "catboost_contexto_on": 1.000155,
+      "catboost_contexto_off_cal": 3.70531,
+      "catboost_contexto_on_cal": 3.481983
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 73992,
+      "posicao": "LAT",
+      "real": 4.2,
+      "catboost_contexto_off": 2.105817,
+      "catboost_contexto_on": 1.688832,
+      "catboost_contexto_off_cal": 4.78136,
+      "catboost_contexto_on_cal": 4.408301
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 77485,
+      "posicao": "MEI",
+      "real": -0.4,
+      "catboost_contexto_off": 1.029441,
+      "catboost_contexto_on": 1.140384,
+      "catboost_contexto_off_cal": 2.656814,
+      "catboost_contexto_on_cal": 2.730028
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 77510,
+      "posicao": "MEI",
+      "real": 8.1,
+      "catboost_contexto_off": 1.819309,
+      "catboost_contexto_on": 1.678205,
+      "catboost_contexto_off_cal": 3.446682,
+      "catboost_contexto_on_cal": 3.267849
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 78248,
+      "posicao": "ZAG",
+      "real": 3.0,
+      "catboost_contexto_off": 1.243533,
+      "catboost_contexto_on": 1.6327,
+      "catboost_contexto_off_cal": 3.758741,
+      "catboost_contexto_on_cal": 4.114528
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 78478,
+      "posicao": "MEI",
+      "real": 9.7,
+      "catboost_contexto_off": 0.538721,
+      "catboost_contexto_on": 0.35338,
+      "catboost_contexto_off_cal": 2.166093,
+      "catboost_contexto_on_cal": 1.943024
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 78850,
+      "posicao": "LAT",
+      "real": 6.2,
+      "catboost_contexto_off": 1.491146,
+      "catboost_contexto_on": -1.346442,
+      "catboost_contexto_off_cal": 4.166689,
+      "catboost_contexto_on_cal": 1.373028
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 78855,
+      "posicao": "ZAG",
+      "real": 6.4,
+      "catboost_contexto_off": 1.717289,
+      "catboost_contexto_on": 1.931113,
+      "catboost_contexto_off_cal": 4.232497,
+      "catboost_contexto_on_cal": 4.412941
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 80076,
+      "posicao": "ATA",
+      "real": 3.9,
+      "catboost_contexto_off": 0.361665,
+      "catboost_contexto_on": 0.298089,
+      "catboost_contexto_off_cal": 3.56939,
+      "catboost_contexto_on_cal": 3.538161
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 80129,
+      "posicao": "MEI",
+      "real": 4.2,
+      "catboost_contexto_off": 1.755392,
+      "catboost_contexto_on": 1.717208,
+      "catboost_contexto_off_cal": 3.382765,
+      "catboost_contexto_on_cal": 3.306852
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 80313,
+      "posicao": "LAT",
+      "real": 1.5,
+      "catboost_contexto_off": 1.069635,
+      "catboost_contexto_on": 1.169661,
+      "catboost_contexto_off_cal": 3.745178,
+      "catboost_contexto_on_cal": 3.889131
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 81091,
+      "posicao": "MEI",
+      "real": -0.3,
+      "catboost_contexto_off": 1.43287,
+      "catboost_contexto_on": 1.314404,
+      "catboost_contexto_off_cal": 3.060242,
+      "catboost_contexto_on_cal": 2.904048
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 82407,
+      "posicao": "MEI",
+      "real": 0.5,
+      "catboost_contexto_off": 0.99369,
+      "catboost_contexto_on": 0.916505,
+      "catboost_contexto_off_cal": 2.621063,
+      "catboost_contexto_on_cal": 2.506149
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 82627,
+      "posicao": "ATA",
+      "real": 1.2,
+      "catboost_contexto_off": 0.526579,
+      "catboost_contexto_on": 0.339784,
+      "catboost_contexto_off_cal": 3.734304,
+      "catboost_contexto_on_cal": 3.579856
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 82628,
+      "posicao": "LAT",
+      "real": 7.7,
+      "catboost_contexto_off": 1.395959,
+      "catboost_contexto_on": 1.662525,
+      "catboost_contexto_off_cal": 4.071502,
+      "catboost_contexto_on_cal": 4.381994
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 83257,
+      "posicao": "ATA",
+      "real": 3.2,
+      "catboost_contexto_off": 0.844834,
+      "catboost_contexto_on": 0.833555,
+      "catboost_contexto_off_cal": 4.052559,
+      "catboost_contexto_on_cal": 4.073626
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 84042,
+      "posicao": "ATA",
+      "real": 2.4,
+      "catboost_contexto_off": 0.375002,
+      "catboost_contexto_on": 0.450305,
+      "catboost_contexto_off_cal": 3.582726,
+      "catboost_contexto_on_cal": 3.690376
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 84339,
+      "posicao": "LAT",
+      "real": 7.2,
+      "catboost_contexto_off": 1.443646,
+      "catboost_contexto_on": 1.445444,
+      "catboost_contexto_off_cal": 4.119189,
+      "catboost_contexto_on_cal": 4.164914
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 84626,
+      "posicao": "MEI",
+      "real": 16.4,
+      "catboost_contexto_off": 1.123443,
+      "catboost_contexto_on": 1.332733,
+      "catboost_contexto_off_cal": 2.750815,
+      "catboost_contexto_on_cal": 2.922377
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 84735,
+      "posicao": "MEI",
+      "real": 4.9,
+      "catboost_contexto_off": 1.582414,
+      "catboost_contexto_on": 1.574149,
+      "catboost_contexto_off_cal": 3.209787,
+      "catboost_contexto_on_cal": 3.163793
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 84847,
+      "posicao": "ZAG",
+      "real": -0.3,
+      "catboost_contexto_off": 1.215222,
+      "catboost_contexto_on": 1.522007,
+      "catboost_contexto_off_cal": 3.730429,
+      "catboost_contexto_on_cal": 4.003835
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 85048,
+      "posicao": "ATA",
+      "real": -0.8,
+      "catboost_contexto_off": 0.38392,
+      "catboost_contexto_on": 0.426131,
+      "catboost_contexto_off_cal": 3.591645,
+      "catboost_contexto_on_cal": 3.666203
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 86410,
+      "posicao": "LAT",
+      "real": 5.0,
+      "catboost_contexto_off": 1.209947,
+      "catboost_contexto_on": 1.237346,
+      "catboost_contexto_off_cal": 3.88549,
+      "catboost_contexto_on_cal": 3.956816
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 86757,
+      "posicao": "ATA",
+      "real": 5.4,
+      "catboost_contexto_off": 1.806692,
+      "catboost_contexto_on": 1.818124,
+      "catboost_contexto_off_cal": 5.014417,
+      "catboost_contexto_on_cal": 5.058196
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 86777,
+      "posicao": "MEI",
+      "real": 3.2,
+      "catboost_contexto_off": 0.362135,
+      "catboost_contexto_on": 0.73182,
+      "catboost_contexto_off_cal": 1.989508,
+      "catboost_contexto_on_cal": 2.321465
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 87008,
+      "posicao": "GOL",
+      "real": 12.8,
+      "catboost_contexto_off": 2.892384,
+      "catboost_contexto_on": 3.30975,
+      "catboost_contexto_off_cal": 4.599978,
+      "catboost_contexto_on_cal": 4.980222
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 87342,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.174525,
+      "catboost_contexto_on": 1.161526,
+      "catboost_contexto_off_cal": 3.689732,
+      "catboost_contexto_on_cal": 3.643354
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 87742,
+      "posicao": "MEI",
+      "real": 2.7,
+      "catboost_contexto_off": 1.761478,
+      "catboost_contexto_on": 1.813935,
+      "catboost_contexto_off_cal": 3.388851,
+      "catboost_contexto_on_cal": 3.403579
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 87863,
+      "posicao": "MEI",
+      "real": 0.5,
+      "catboost_contexto_off": 1.200843,
+      "catboost_contexto_on": 1.486732,
+      "catboost_contexto_off_cal": 2.828216,
+      "catboost_contexto_on_cal": 3.076376
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 87887,
+      "posicao": "ZAG",
+      "real": -3.0,
+      "catboost_contexto_off": 1.720128,
+      "catboost_contexto_on": 2.024168,
+      "catboost_contexto_off_cal": 4.235335,
+      "catboost_contexto_on_cal": 4.505996
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 87999,
+      "posicao": "MEI",
+      "real": 3.7,
+      "catboost_contexto_off": 1.089166,
+      "catboost_contexto_on": 1.144937,
+      "catboost_contexto_off_cal": 2.716539,
+      "catboost_contexto_on_cal": 2.734581
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 88393,
+      "posicao": "LAT",
+      "real": 1.3,
+      "catboost_contexto_off": 1.362607,
+      "catboost_contexto_on": 1.387639,
+      "catboost_contexto_off_cal": 4.03815,
+      "catboost_contexto_on_cal": 4.107109
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 89273,
+      "posicao": "LAT",
+      "real": 1.2,
+      "catboost_contexto_off": 1.223193,
+      "catboost_contexto_on": 1.650645,
+      "catboost_contexto_off_cal": 3.898736,
+      "catboost_contexto_on_cal": 4.370114
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 89637,
+      "posicao": "MEI",
+      "real": 5.5,
+      "catboost_contexto_off": 1.235407,
+      "catboost_contexto_on": 1.296717,
+      "catboost_contexto_off_cal": 2.86278,
+      "catboost_contexto_on_cal": 2.886361
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 89883,
+      "posicao": "MEI",
+      "real": 3.7,
+      "catboost_contexto_off": 1.703871,
+      "catboost_contexto_on": 1.760066,
+      "catboost_contexto_off_cal": 3.331244,
+      "catboost_contexto_on_cal": 3.34971
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 90031,
+      "posicao": "ATA",
+      "real": 3.0,
+      "catboost_contexto_off": 0.23015,
+      "catboost_contexto_on": -0.070059,
+      "catboost_contexto_off_cal": 3.437874,
+      "catboost_contexto_on_cal": 3.170012
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 90302,
+      "posicao": "ATA",
+      "real": 2.5,
+      "catboost_contexto_off": 0.951963,
+      "catboost_contexto_on": 0.768691,
+      "catboost_contexto_off_cal": 4.159688,
+      "catboost_contexto_on_cal": 4.008763
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 90532,
+      "posicao": "MEI",
+      "real": 3.5,
+      "catboost_contexto_off": 1.823943,
+      "catboost_contexto_on": 1.776217,
+      "catboost_contexto_off_cal": 3.451316,
+      "catboost_contexto_on_cal": 3.365861
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 90588,
+      "posicao": "MEI",
+      "real": 3.0,
+      "catboost_contexto_off": 1.427251,
+      "catboost_contexto_on": 1.371906,
+      "catboost_contexto_off_cal": 3.054623,
+      "catboost_contexto_on_cal": 2.961551
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 90703,
+      "posicao": "MEI",
+      "real": 2.7,
+      "catboost_contexto_off": 1.907855,
+      "catboost_contexto_on": 1.712237,
+      "catboost_contexto_off_cal": 3.535227,
+      "catboost_contexto_on_cal": 3.301881
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 90917,
+      "posicao": "ATA",
+      "real": -0.3,
+      "catboost_contexto_off": 0.698743,
+      "catboost_contexto_on": 0.509992,
+      "catboost_contexto_off_cal": 3.906468,
+      "catboost_contexto_on_cal": 3.750063
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 91101,
+      "posicao": "GOL",
+      "real": 7.3,
+      "catboost_contexto_off": 3.727115,
+      "catboost_contexto_on": 4.367976,
+      "catboost_contexto_off_cal": 5.434709,
+      "catboost_contexto_on_cal": 6.038447
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 91158,
+      "posicao": "ZAG",
+      "real": 2.0,
+      "catboost_contexto_off": 0.730928,
+      "catboost_contexto_on": 0.996998,
+      "catboost_contexto_off_cal": 3.246136,
+      "catboost_contexto_on_cal": 3.478826
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 91473,
+      "posicao": "MEI",
+      "real": 2.7,
+      "catboost_contexto_off": 1.2257,
+      "catboost_contexto_on": 1.161258,
+      "catboost_contexto_off_cal": 2.853072,
+      "catboost_contexto_on_cal": 2.750902
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 91706,
+      "posicao": "LAT",
+      "real": 5.1,
+      "catboost_contexto_off": 2.108012,
+      "catboost_contexto_on": 2.582022,
+      "catboost_contexto_off_cal": 4.783555,
+      "catboost_contexto_on_cal": 5.301491
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 91772,
+      "posicao": "ZAG",
+      "real": 0.5,
+      "catboost_contexto_off": 1.200777,
+      "catboost_contexto_on": 1.185576,
+      "catboost_contexto_off_cal": 3.715984,
+      "catboost_contexto_on_cal": 3.667404
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 91908,
+      "posicao": "ATA",
+      "real": 2.7,
+      "catboost_contexto_off": 2.133702,
+      "catboost_contexto_on": 1.753556,
+      "catboost_contexto_off_cal": 5.341427,
+      "catboost_contexto_on_cal": 4.993628
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 92171,
+      "posicao": "ATA",
+      "real": 0.0,
+      "catboost_contexto_off": 1.004927,
+      "catboost_contexto_on": 1.237922,
+      "catboost_contexto_off_cal": 4.212651,
+      "catboost_contexto_on_cal": 4.477994
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 92182,
+      "posicao": "ZAG",
+      "real": 10.0,
+      "catboost_contexto_off": 1.253278,
+      "catboost_contexto_on": 1.24037,
+      "catboost_contexto_off_cal": 3.768485,
+      "catboost_contexto_on_cal": 3.722197
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 92440,
+      "posicao": "ZAG",
+      "real": 4.5,
+      "catboost_contexto_off": 1.153347,
+      "catboost_contexto_on": 1.15531,
+      "catboost_contexto_off_cal": 3.668555,
+      "catboost_contexto_on_cal": 3.637138
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 92696,
+      "posicao": "ATA",
+      "real": 8.2,
+      "catboost_contexto_off": 0.599035,
+      "catboost_contexto_on": 0.756813,
+      "catboost_contexto_off_cal": 3.80676,
+      "catboost_contexto_on_cal": 3.996885
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 92981,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.322478,
+      "catboost_contexto_on": 1.275448,
+      "catboost_contexto_off_cal": 2.94985,
+      "catboost_contexto_on_cal": 2.865092
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 93988,
+      "posicao": "ATA",
+      "real": 2.9,
+      "catboost_contexto_off": 1.062408,
+      "catboost_contexto_on": 1.078707,
+      "catboost_contexto_off_cal": 4.270133,
+      "catboost_contexto_on_cal": 4.318778
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 94514,
+      "posicao": "ZAG",
+      "real": 5.4,
+      "catboost_contexto_off": 1.345675,
+      "catboost_contexto_on": 1.399464,
+      "catboost_contexto_off_cal": 3.860882,
+      "catboost_contexto_on_cal": 3.881292
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 94583,
+      "posicao": "ATA",
+      "real": 12.3,
+      "catboost_contexto_off": 1.313966,
+      "catboost_contexto_on": 0.658833,
+      "catboost_contexto_off_cal": 4.521691,
+      "catboost_contexto_on_cal": 3.898905
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 94930,
+      "posicao": "MEI",
+      "real": 8.2,
+      "catboost_contexto_off": 1.75552,
+      "catboost_contexto_on": 1.658321,
+      "catboost_contexto_off_cal": 3.382893,
+      "catboost_contexto_on_cal": 3.247965
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 94968,
+      "posicao": "LAT",
+      "real": 1.2,
+      "catboost_contexto_off": 1.672206,
+      "catboost_contexto_on": 1.667596,
+      "catboost_contexto_off_cal": 4.347749,
+      "catboost_contexto_on_cal": 4.387066
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 95466,
+      "posicao": "LAT",
+      "real": 0.0,
+      "catboost_contexto_off": 1.390888,
+      "catboost_contexto_on": 1.484797,
+      "catboost_contexto_off_cal": 4.066431,
+      "catboost_contexto_on_cal": 4.204266
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 95556,
+      "posicao": "MEI",
+      "real": 5.0,
+      "catboost_contexto_off": 1.905976,
+      "catboost_contexto_on": 1.84637,
+      "catboost_contexto_off_cal": 3.533348,
+      "catboost_contexto_on_cal": 3.436014
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 96591,
+      "posicao": "LAT",
+      "real": 5.3,
+      "catboost_contexto_off": 1.617141,
+      "catboost_contexto_on": 1.567863,
+      "catboost_contexto_off_cal": 4.292684,
+      "catboost_contexto_on_cal": 4.287332
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 96870,
+      "posicao": "LAT",
+      "real": 5.4,
+      "catboost_contexto_off": 2.01902,
+      "catboost_contexto_on": 1.749393,
+      "catboost_contexto_off_cal": 4.694563,
+      "catboost_contexto_on_cal": 4.468862
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 97145,
+      "posicao": "MEI",
+      "real": 3.0,
+      "catboost_contexto_off": 1.506676,
+      "catboost_contexto_on": 1.368176,
+      "catboost_contexto_off_cal": 3.134049,
+      "catboost_contexto_on_cal": 2.95782
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 97321,
+      "posicao": "ATA",
+      "real": 5.1,
+      "catboost_contexto_off": 2.521379,
+      "catboost_contexto_on": 2.377941,
+      "catboost_contexto_off_cal": 5.729104,
+      "catboost_contexto_on_cal": 5.618012
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 97460,
+      "posicao": "ZAG",
+      "real": 6.7,
+      "catboost_contexto_off": 1.21112,
+      "catboost_contexto_on": 1.48665,
+      "catboost_contexto_off_cal": 3.726327,
+      "catboost_contexto_on_cal": 3.968478
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 97810,
+      "posicao": "ATA",
+      "real": 0.5,
+      "catboost_contexto_off": 1.945198,
+      "catboost_contexto_on": 2.014153,
+      "catboost_contexto_off_cal": 5.152923,
+      "catboost_contexto_on_cal": 5.254224
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 97867,
+      "posicao": "ZAG",
+      "real": 0.5,
+      "catboost_contexto_off": 1.19845,
+      "catboost_contexto_on": 1.17382,
+      "catboost_contexto_off_cal": 3.713658,
+      "catboost_contexto_on_cal": 3.655647
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 97878,
+      "posicao": "ZAG",
+      "real": 2.9,
+      "catboost_contexto_off": 1.71699,
+      "catboost_contexto_on": 1.741069,
+      "catboost_contexto_off_cal": 4.232197,
+      "catboost_contexto_on_cal": 4.222897
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 97899,
+      "posicao": "LAT",
+      "real": 18.5,
+      "catboost_contexto_off": 1.602178,
+      "catboost_contexto_on": 1.508695,
+      "catboost_contexto_off_cal": 4.277721,
+      "catboost_contexto_on_cal": 4.228165
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 97900,
+      "posicao": "ZAG",
+      "real": 1.2,
+      "catboost_contexto_off": 0.874566,
+      "catboost_contexto_on": 1.052692,
+      "catboost_contexto_off_cal": 3.389773,
+      "catboost_contexto_on_cal": 3.53452
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 98022,
+      "posicao": "MEI",
+      "real": 0.5,
+      "catboost_contexto_off": 1.679902,
+      "catboost_contexto_on": 1.658507,
+      "catboost_contexto_off_cal": 3.307275,
+      "catboost_contexto_on_cal": 3.248151
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 98333,
+      "posicao": "GOL",
+      "real": 0.6,
+      "catboost_contexto_off": 3.238612,
+      "catboost_contexto_on": 3.296974,
+      "catboost_contexto_off_cal": 4.946206,
+      "catboost_contexto_on_cal": 4.967445
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 98484,
+      "posicao": "ZAG",
+      "real": -0.3,
+      "catboost_contexto_off": 1.163466,
+      "catboost_contexto_on": 1.029012,
+      "catboost_contexto_off_cal": 3.678674,
+      "catboost_contexto_on_cal": 3.510839
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 98517,
+      "posicao": "MEI",
+      "real": 2.0,
+      "catboost_contexto_off": 0.149308,
+      "catboost_contexto_on": 0.213666,
+      "catboost_contexto_off_cal": 1.776681,
+      "catboost_contexto_on_cal": 1.80331
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 98617,
+      "posicao": "ZAG",
+      "real": 8.5,
+      "catboost_contexto_off": 1.146817,
+      "catboost_contexto_on": 1.114549,
+      "catboost_contexto_off_cal": 3.662025,
+      "catboost_contexto_on_cal": 3.596377
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 98720,
+      "posicao": "LAT",
+      "real": 9.5,
+      "catboost_contexto_off": 2.041649,
+      "catboost_contexto_on": 1.551374,
+      "catboost_contexto_off_cal": 4.717192,
+      "catboost_contexto_on_cal": 4.270844
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 98873,
+      "posicao": "ATA",
+      "real": 9.7,
+      "catboost_contexto_off": 3.330739,
+      "catboost_contexto_on": 2.823835,
+      "catboost_contexto_off_cal": 6.538464,
+      "catboost_contexto_on_cal": 6.063906
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 98909,
+      "posicao": "ATA",
+      "real": 5.2,
+      "catboost_contexto_off": 0.581982,
+      "catboost_contexto_on": 0.751197,
+      "catboost_contexto_off_cal": 3.789707,
+      "catboost_contexto_on_cal": 3.991269
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 99213,
+      "posicao": "LAT",
+      "real": 10.0,
+      "catboost_contexto_off": 1.310558,
+      "catboost_contexto_on": 1.392475,
+      "catboost_contexto_off_cal": 3.9861,
+      "catboost_contexto_on_cal": 4.111944
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 99440,
+      "posicao": "MEI",
+      "real": 14.2,
+      "catboost_contexto_off": 1.694293,
+      "catboost_contexto_on": 1.803069,
+      "catboost_contexto_off_cal": 3.321666,
+      "catboost_contexto_on_cal": 3.392713
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 99789,
+      "posicao": "ATA",
+      "real": 1.2,
+      "catboost_contexto_off": 0.419023,
+      "catboost_contexto_on": 0.383031,
+      "catboost_contexto_off_cal": 3.626748,
+      "catboost_contexto_on_cal": 3.623103
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 100596,
+      "posicao": "MEI",
+      "real": 0.5,
+      "catboost_contexto_off": 0.682755,
+      "catboost_contexto_on": 0.777612,
+      "catboost_contexto_off_cal": 2.310127,
+      "catboost_contexto_on_cal": 2.367256
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 100652,
+      "posicao": "ATA",
+      "real": 10.5,
+      "catboost_contexto_off": 0.563761,
+      "catboost_contexto_on": 0.274747,
+      "catboost_contexto_off_cal": 3.771486,
+      "catboost_contexto_on_cal": 3.514818
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 100695,
+      "posicao": "ATA",
+      "real": 1.4,
+      "catboost_contexto_off": 1.270331,
+      "catboost_contexto_on": 1.294469,
+      "catboost_contexto_off_cal": 4.478056,
+      "catboost_contexto_on_cal": 4.53454
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 100842,
+      "posicao": "ZAG",
+      "real": 1.2,
+      "catboost_contexto_off": 1.61003,
+      "catboost_contexto_on": 1.335739,
+      "catboost_contexto_off_cal": 4.125238,
+      "catboost_contexto_on_cal": 3.817567
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 100898,
+      "posicao": "LAT",
+      "real": 3.0,
+      "catboost_contexto_off": 1.639452,
+      "catboost_contexto_on": 1.782679,
+      "catboost_contexto_off_cal": 4.314995,
+      "catboost_contexto_on_cal": 4.502149
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 101002,
+      "posicao": "ATA",
+      "real": 0.2,
+      "catboost_contexto_off": 0.594849,
+      "catboost_contexto_on": 0.554367,
+      "catboost_contexto_off_cal": 3.802574,
+      "catboost_contexto_on_cal": 3.794438
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 101574,
+      "posicao": "GOL",
+      "real": 0.3,
+      "catboost_contexto_off": 3.286468,
+      "catboost_contexto_on": 1.772852,
+      "catboost_contexto_off_cal": 4.994062,
+      "catboost_contexto_on_cal": 3.443324
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 101597,
+      "posicao": "LAT",
+      "real": -0.1,
+      "catboost_contexto_off": 1.681975,
+      "catboost_contexto_on": 1.864969,
+      "catboost_contexto_off_cal": 4.357518,
+      "catboost_contexto_on_cal": 4.584439
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 101708,
+      "posicao": "LAT",
+      "real": 0.2,
+      "catboost_contexto_off": 1.500765,
+      "catboost_contexto_on": 1.351681,
+      "catboost_contexto_off_cal": 4.176308,
+      "catboost_contexto_on_cal": 4.07115
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 101727,
+      "posicao": "LAT",
+      "real": 7.5,
+      "catboost_contexto_off": 2.01642,
+      "catboost_contexto_on": 1.734674,
+      "catboost_contexto_off_cal": 4.691963,
+      "catboost_contexto_on_cal": 4.454143
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 101807,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.460875,
+      "catboost_contexto_on": 1.446382,
+      "catboost_contexto_off_cal": 3.088247,
+      "catboost_contexto_on_cal": 3.036027
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 101960,
+      "posicao": "ATA",
+      "real": 7.9,
+      "catboost_contexto_off": 1.5079,
+      "catboost_contexto_on": 1.534163,
+      "catboost_contexto_off_cal": 4.715625,
+      "catboost_contexto_on_cal": 4.774234
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 101995,
+      "posicao": "ZAG",
+      "real": 3.8,
+      "catboost_contexto_off": 1.254988,
+      "catboost_contexto_on": 1.173809,
+      "catboost_contexto_off_cal": 3.770195,
+      "catboost_contexto_on_cal": 3.655637
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 102255,
+      "posicao": "MEI",
+      "real": 3.9,
+      "catboost_contexto_off": 1.224704,
+      "catboost_contexto_on": 1.257006,
+      "catboost_contexto_off_cal": 2.852076,
+      "catboost_contexto_on_cal": 2.84665
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 102256,
+      "posicao": "MEI",
+      "real": -0.6,
+      "catboost_contexto_off": -0.018431,
+      "catboost_contexto_on": 0.313788,
+      "catboost_contexto_off_cal": 1.608942,
+      "catboost_contexto_on_cal": 1.903432
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 102318,
+      "posicao": "LAT",
+      "real": 1.3,
+      "catboost_contexto_off": 1.381377,
+      "catboost_contexto_on": 1.856383,
+      "catboost_contexto_off_cal": 4.05692,
+      "catboost_contexto_on_cal": 4.575852
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 102340,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.132935,
+      "catboost_contexto_on": 1.142156,
+      "catboost_contexto_off_cal": 3.648143,
+      "catboost_contexto_on_cal": 3.623984
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 102975,
+      "posicao": "LAT",
+      "real": 1.4,
+      "catboost_contexto_off": 1.529764,
+      "catboost_contexto_on": 1.595362,
+      "catboost_contexto_off_cal": 4.205307,
+      "catboost_contexto_on_cal": 4.314831
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 103295,
+      "posicao": "MEI",
+      "real": 1.5,
+      "catboost_contexto_off": 1.385259,
+      "catboost_contexto_on": 1.395497,
+      "catboost_contexto_off_cal": 3.012632,
+      "catboost_contexto_on_cal": 2.985141
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 103967,
+      "posicao": "ATA",
+      "real": -0.3,
+      "catboost_contexto_off": 0.407609,
+      "catboost_contexto_on": 0.416645,
+      "catboost_contexto_off_cal": 3.615334,
+      "catboost_contexto_on_cal": 3.656717
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 104118,
+      "posicao": "GOL",
+      "real": -1.7,
+      "catboost_contexto_off": 3.079524,
+      "catboost_contexto_on": 2.92867,
+      "catboost_contexto_off_cal": 4.787118,
+      "catboost_contexto_on_cal": 4.599141
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 104204,
+      "posicao": "ATA",
+      "real": 11.8,
+      "catboost_contexto_off": 0.169353,
+      "catboost_contexto_on": 0.207109,
+      "catboost_contexto_off_cal": 3.377078,
+      "catboost_contexto_on_cal": 3.44718
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 104387,
+      "posicao": "ZAG",
+      "real": 8.2,
+      "catboost_contexto_off": 1.28043,
+      "catboost_contexto_on": 1.589776,
+      "catboost_contexto_off_cal": 3.795637,
+      "catboost_contexto_on_cal": 4.071604
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 104811,
+      "posicao": "MEI",
+      "real": 1.2,
+      "catboost_contexto_off": 1.213709,
+      "catboost_contexto_on": 1.281316,
+      "catboost_contexto_off_cal": 2.841082,
+      "catboost_contexto_on_cal": 2.87096
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 105157,
+      "posicao": "MEI",
+      "real": 2.9,
+      "catboost_contexto_off": 1.782513,
+      "catboost_contexto_on": 1.79021,
+      "catboost_contexto_off_cal": 3.409886,
+      "catboost_contexto_on_cal": 3.379854
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 105436,
+      "posicao": "MEI",
+      "real": 6.6,
+      "catboost_contexto_off": 1.681639,
+      "catboost_contexto_on": 1.728315,
+      "catboost_contexto_off_cal": 3.309012,
+      "catboost_contexto_on_cal": 3.31796
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 105531,
+      "posicao": "LAT",
+      "real": 3.1,
+      "catboost_contexto_off": 2.498451,
+      "catboost_contexto_on": 2.326762,
+      "catboost_contexto_off_cal": 5.173994,
+      "catboost_contexto_on_cal": 5.046231
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 105563,
+      "posicao": "ATA",
+      "real": 0.9,
+      "catboost_contexto_off": 0.822278,
+      "catboost_contexto_on": 0.705874,
+      "catboost_contexto_off_cal": 4.030003,
+      "catboost_contexto_on_cal": 3.945946
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 105584,
+      "posicao": "LAT",
+      "real": 6.2,
+      "catboost_contexto_off": 1.063466,
+      "catboost_contexto_on": 1.226533,
+      "catboost_contexto_off_cal": 3.739008,
+      "catboost_contexto_on_cal": 3.946002
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 106202,
+      "posicao": "MEI",
+      "real": 9.9,
+      "catboost_contexto_off": 1.747191,
+      "catboost_contexto_on": 1.881942,
+      "catboost_contexto_off_cal": 3.374564,
+      "catboost_contexto_on_cal": 3.471586
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 106323,
+      "posicao": "MEI",
+      "real": -0.6,
+      "catboost_contexto_off": 1.340008,
+      "catboost_contexto_on": 1.19096,
+      "catboost_contexto_off_cal": 2.967381,
+      "catboost_contexto_on_cal": 2.780604
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 106708,
+      "posicao": "LAT",
+      "real": 16.8,
+      "catboost_contexto_off": 1.475433,
+      "catboost_contexto_on": 1.733888,
+      "catboost_contexto_off_cal": 4.150976,
+      "catboost_contexto_on_cal": 4.453358
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 106822,
+      "posicao": "MEI",
+      "real": 14.1,
+      "catboost_contexto_off": 1.590036,
+      "catboost_contexto_on": 1.522966,
+      "catboost_contexto_off_cal": 3.217409,
+      "catboost_contexto_on_cal": 3.11261
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 107093,
+      "posicao": "LAT",
+      "real": 2.3,
+      "catboost_contexto_off": 1.343105,
+      "catboost_contexto_on": 1.388913,
+      "catboost_contexto_off_cal": 4.018648,
+      "catboost_contexto_on_cal": 4.108382
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 107173,
+      "posicao": "MEI",
+      "real": 9.5,
+      "catboost_contexto_off": 1.22934,
+      "catboost_contexto_on": 1.243147,
+      "catboost_contexto_off_cal": 2.856713,
+      "catboost_contexto_on_cal": 2.832791
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 107231,
+      "posicao": "MEI",
+      "real": 4.3,
+      "catboost_contexto_off": 1.788342,
+      "catboost_contexto_on": 1.928136,
+      "catboost_contexto_off_cal": 3.415714,
+      "catboost_contexto_on_cal": 3.51778
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 107236,
+      "posicao": "LAT",
+      "real": 3.2,
+      "catboost_contexto_off": 1.24043,
+      "catboost_contexto_on": 1.407694,
+      "catboost_contexto_off_cal": 3.915972,
+      "catboost_contexto_on_cal": 4.127163
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 107256,
+      "posicao": "MEI",
+      "real": -1.2,
+      "catboost_contexto_off": 0.404601,
+      "catboost_contexto_on": 0.185596,
+      "catboost_contexto_off_cal": 2.031973,
+      "catboost_contexto_on_cal": 1.77524
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 107554,
+      "posicao": "LAT",
+      "real": 1.7,
+      "catboost_contexto_off": 1.674825,
+      "catboost_contexto_on": 1.64563,
+      "catboost_contexto_off_cal": 4.350368,
+      "catboost_contexto_on_cal": 4.3651
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 107989,
+      "posicao": "ATA",
+      "real": 1.2,
+      "catboost_contexto_off": 0.404926,
+      "catboost_contexto_on": 0.498872,
+      "catboost_contexto_off_cal": 3.612651,
+      "catboost_contexto_on_cal": 3.738943
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 108133,
+      "posicao": "ATA",
+      "real": 1.0,
+      "catboost_contexto_off": 0.299995,
+      "catboost_contexto_on": 0.26247,
+      "catboost_contexto_off_cal": 3.50772,
+      "catboost_contexto_on_cal": 3.502541
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 108602,
+      "posicao": "ATA",
+      "real": -0.7,
+      "catboost_contexto_off": 0.180375,
+      "catboost_contexto_on": 0.057877,
+      "catboost_contexto_off_cal": 3.3881,
+      "catboost_contexto_on_cal": 3.297948
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 109127,
+      "posicao": "ZAG",
+      "real": 1.2,
+      "catboost_contexto_off": 1.354045,
+      "catboost_contexto_on": 1.336782,
+      "catboost_contexto_off_cal": 3.869252,
+      "catboost_contexto_on_cal": 3.818609
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 109401,
+      "posicao": "ATA",
+      "real": 5.1,
+      "catboost_contexto_off": 0.979152,
+      "catboost_contexto_on": 0.965689,
+      "catboost_contexto_off_cal": 4.186877,
+      "catboost_contexto_on_cal": 4.205761
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 109987,
+      "posicao": "MEI",
+      "real": 2.3,
+      "catboost_contexto_off": 1.610711,
+      "catboost_contexto_on": 1.721924,
+      "catboost_contexto_off_cal": 3.238083,
+      "catboost_contexto_on_cal": 3.311569
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 110510,
+      "posicao": "LAT",
+      "real": 16.0,
+      "catboost_contexto_off": 1.465932,
+      "catboost_contexto_on": 1.783129,
+      "catboost_contexto_off_cal": 4.141475,
+      "catboost_contexto_on_cal": 4.502598
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 110668,
+      "posicao": "LAT",
+      "real": 5.2,
+      "catboost_contexto_off": 3.148913,
+      "catboost_contexto_on": 3.195607,
+      "catboost_contexto_off_cal": 5.824456,
+      "catboost_contexto_on_cal": 5.915077
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 110698,
+      "posicao": "GOL",
+      "real": 0.9,
+      "catboost_contexto_off": 2.758709,
+      "catboost_contexto_on": 3.525238,
+      "catboost_contexto_off_cal": 4.466302,
+      "catboost_contexto_on_cal": 5.195709
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 110750,
+      "posicao": "ZAG",
+      "real": 2.2,
+      "catboost_contexto_off": 1.198166,
+      "catboost_contexto_on": 1.544385,
+      "catboost_contexto_off_cal": 3.713374,
+      "catboost_contexto_on_cal": 4.026212
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 111246,
+      "posicao": "ZAG",
+      "real": 4.1,
+      "catboost_contexto_off": 1.208343,
+      "catboost_contexto_on": 1.542259,
+      "catboost_contexto_off_cal": 3.72355,
+      "catboost_contexto_on_cal": 4.024087
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 111309,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.198801,
+      "catboost_contexto_on": 1.347396,
+      "catboost_contexto_off_cal": 3.714008,
+      "catboost_contexto_on_cal": 3.829223
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 111412,
+      "posicao": "ZAG",
+      "real": 0.1,
+      "catboost_contexto_off": 1.464567,
+      "catboost_contexto_on": 0.989999,
+      "catboost_contexto_off_cal": 3.979775,
+      "catboost_contexto_on_cal": 3.471827
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 111760,
+      "posicao": "MEI",
+      "real": 3.0,
+      "catboost_contexto_off": 1.230677,
+      "catboost_contexto_on": 1.255262,
+      "catboost_contexto_off_cal": 2.85805,
+      "catboost_contexto_on_cal": 2.844906
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 111831,
+      "posicao": "ATA",
+      "real": 3.3,
+      "catboost_contexto_off": 0.424203,
+      "catboost_contexto_on": 0.409996,
+      "catboost_contexto_off_cal": 3.631928,
+      "catboost_contexto_on_cal": 3.650067
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 111879,
+      "posicao": "LAT",
+      "real": 0.2,
+      "catboost_contexto_off": 2.923555,
+      "catboost_contexto_on": 2.933765,
+      "catboost_contexto_off_cal": 5.599097,
+      "catboost_contexto_on_cal": 5.653234
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 112017,
+      "posicao": "MEI",
+      "real": 1.5,
+      "catboost_contexto_off": 1.435655,
+      "catboost_contexto_on": 1.453048,
+      "catboost_contexto_off_cal": 3.063028,
+      "catboost_contexto_on_cal": 3.042693
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 112576,
+      "posicao": "MEI",
+      "real": 2.0,
+      "catboost_contexto_off": 0.619225,
+      "catboost_contexto_on": 0.96652,
+      "catboost_contexto_off_cal": 2.246598,
+      "catboost_contexto_on_cal": 2.556164
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 112886,
+      "posicao": "ATA",
+      "real": -1.1,
+      "catboost_contexto_off": 2.018363,
+      "catboost_contexto_on": 1.643157,
+      "catboost_contexto_off_cal": 5.226088,
+      "catboost_contexto_on_cal": 4.883229
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 113113,
+      "posicao": "LAT",
+      "real": 5.0,
+      "catboost_contexto_off": 2.217942,
+      "catboost_contexto_on": 2.603799,
+      "catboost_contexto_off_cal": 4.893485,
+      "catboost_contexto_on_cal": 5.323268
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 113397,
+      "posicao": "ATA",
+      "real": 2.6,
+      "catboost_contexto_off": 2.132118,
+      "catboost_contexto_on": 1.786401,
+      "catboost_contexto_off_cal": 5.339843,
+      "catboost_contexto_on_cal": 5.026472
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 113690,
+      "posicao": "GOL",
+      "real": 3.2,
+      "catboost_contexto_off": 3.466184,
+      "catboost_contexto_on": 3.943083,
+      "catboost_contexto_off_cal": 5.173778,
+      "catboost_contexto_on_cal": 5.613555
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 114208,
+      "posicao": "ATA",
+      "real": 6.2,
+      "catboost_contexto_off": 0.220216,
+      "catboost_contexto_on": 0.195944,
+      "catboost_contexto_off_cal": 3.427941,
+      "catboost_contexto_on_cal": 3.436016
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 115141,
+      "posicao": "ZAG",
+      "real": 4.8,
+      "catboost_contexto_off": 1.325172,
+      "catboost_contexto_on": 1.338459,
+      "catboost_contexto_off_cal": 3.84038,
+      "catboost_contexto_on_cal": 3.820287
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 115986,
+      "posicao": "MEI",
+      "real": 3.6,
+      "catboost_contexto_off": 1.664468,
+      "catboost_contexto_on": 1.62603,
+      "catboost_contexto_off_cal": 3.291841,
+      "catboost_contexto_on_cal": 3.215675
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 116034,
+      "posicao": "MEI",
+      "real": 2.0,
+      "catboost_contexto_off": 1.630799,
+      "catboost_contexto_on": 1.638609,
+      "catboost_contexto_off_cal": 3.258171,
+      "catboost_contexto_on_cal": 3.228253
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 116065,
+      "posicao": "LAT",
+      "real": 9.9,
+      "catboost_contexto_off": 3.217581,
+      "catboost_contexto_on": 2.908987,
+      "catboost_contexto_off_cal": 5.893124,
+      "catboost_contexto_on_cal": 5.628457
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 116461,
+      "posicao": "LAT",
+      "real": 6.5,
+      "catboost_contexto_off": 1.334319,
+      "catboost_contexto_on": 1.403057,
+      "catboost_contexto_off_cal": 4.009862,
+      "catboost_contexto_on_cal": 4.122527
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 116706,
+      "posicao": "ATA",
+      "real": 5.4,
+      "catboost_contexto_off": 0.573246,
+      "catboost_contexto_on": 0.331825,
+      "catboost_contexto_off_cal": 3.780971,
+      "catboost_contexto_on_cal": 3.571896
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 117632,
+      "posicao": "MEI",
+      "real": 0.9,
+      "catboost_contexto_off": 1.733321,
+      "catboost_contexto_on": 1.810986,
+      "catboost_contexto_off_cal": 3.360694,
+      "catboost_contexto_on_cal": 3.40063
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 117910,
+      "posicao": "MEI",
+      "real": 5.3,
+      "catboost_contexto_off": 1.866701,
+      "catboost_contexto_on": 1.986548,
+      "catboost_contexto_off_cal": 3.494074,
+      "catboost_contexto_on_cal": 3.576192
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 117926,
+      "posicao": "MEI",
+      "real": 2.6,
+      "catboost_contexto_off": 1.17277,
+      "catboost_contexto_on": 1.236553,
+      "catboost_contexto_off_cal": 2.800143,
+      "catboost_contexto_on_cal": 2.826197
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 117930,
+      "posicao": "ATA",
+      "real": 3.1,
+      "catboost_contexto_off": 0.123158,
+      "catboost_contexto_on": 0.211013,
+      "catboost_contexto_off_cal": 3.330883,
+      "catboost_contexto_on_cal": 3.451084
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 118563,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.469313,
+      "catboost_contexto_on": 1.449179,
+      "catboost_contexto_off_cal": 3.096686,
+      "catboost_contexto_on_cal": 3.038823
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 118774,
+      "posicao": "MEI",
+      "real": 4.7,
+      "catboost_contexto_off": 1.807474,
+      "catboost_contexto_on": 1.797074,
+      "catboost_contexto_off_cal": 3.434847,
+      "catboost_contexto_on_cal": 3.386719
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 118844,
+      "posicao": "ATA",
+      "real": 10.5,
+      "catboost_contexto_off": 2.155907,
+      "catboost_contexto_on": 2.713651,
+      "catboost_contexto_off_cal": 5.363632,
+      "catboost_contexto_on_cal": 5.953723
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 122394,
+      "posicao": "MEI",
+      "real": 3.3,
+      "catboost_contexto_off": 0.024504,
+      "catboost_contexto_on": 0.35621,
+      "catboost_contexto_off_cal": 1.651876,
+      "catboost_contexto_on_cal": 1.945854
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 122660,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.489521,
+      "catboost_contexto_on": 1.484878,
+      "catboost_contexto_off_cal": 3.116894,
+      "catboost_contexto_on_cal": 3.074522
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 122670,
+      "posicao": "LAT",
+      "real": 0.5,
+      "catboost_contexto_off": 1.729752,
+      "catboost_contexto_on": 2.329762,
+      "catboost_contexto_off_cal": 4.405294,
+      "catboost_contexto_on_cal": 5.049232
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 123101,
+      "posicao": "ATA",
+      "real": 0.0,
+      "catboost_contexto_off": 1.434554,
+      "catboost_contexto_on": 1.450127,
+      "catboost_contexto_off_cal": 4.642279,
+      "catboost_contexto_on_cal": 4.690199
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 123445,
+      "posicao": "ZAG",
+      "real": 1.5,
+      "catboost_contexto_off": 1.236926,
+      "catboost_contexto_on": 1.154048,
+      "catboost_contexto_off_cal": 3.752134,
+      "catboost_contexto_on_cal": 3.635876
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 123738,
+      "posicao": "ATA",
+      "real": 0.5,
+      "catboost_contexto_off": 0.070077,
+      "catboost_contexto_on": 0.095968,
+      "catboost_contexto_off_cal": 3.277802,
+      "catboost_contexto_on_cal": 3.33604
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 123869,
+      "posicao": "ZAG",
+      "real": 0.5,
+      "catboost_contexto_off": 1.281443,
+      "catboost_contexto_on": 1.143925,
+      "catboost_contexto_off_cal": 3.79665,
+      "catboost_contexto_on_cal": 3.625753
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 124239,
+      "posicao": "ATA",
+      "real": 0.4,
+      "catboost_contexto_off": 0.215129,
+      "catboost_contexto_on": 0.138949,
+      "catboost_contexto_off_cal": 3.422853,
+      "catboost_contexto_on_cal": 3.379021
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 124264,
+      "posicao": "GOL",
+      "real": 7.6,
+      "catboost_contexto_off": 2.858754,
+      "catboost_contexto_on": 3.087268,
+      "catboost_contexto_off_cal": 4.566348,
+      "catboost_contexto_on_cal": 4.757739
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 124552,
+      "posicao": "MEI",
+      "real": 10.2,
+      "catboost_contexto_off": 1.786363,
+      "catboost_contexto_on": 1.704876,
+      "catboost_contexto_off_cal": 3.413735,
+      "catboost_contexto_on_cal": 3.29452
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 124961,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.620489,
+      "catboost_contexto_on": 1.562913,
+      "catboost_contexto_off_cal": 3.247862,
+      "catboost_contexto_on_cal": 3.152557
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 125746,
+      "posicao": "MEI",
+      "real": 3.0,
+      "catboost_contexto_off": -0.010511,
+      "catboost_contexto_on": 0.0611,
+      "catboost_contexto_off_cal": 1.616862,
+      "catboost_contexto_on_cal": 1.650744
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 125803,
+      "posicao": "GOL",
+      "real": 6.3,
+      "catboost_contexto_off": 3.521703,
+      "catboost_contexto_on": 3.550224,
+      "catboost_contexto_off_cal": 5.229297,
+      "catboost_contexto_on_cal": 5.220696
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 125926,
+      "posicao": "MEI",
+      "real": 1.5,
+      "catboost_contexto_off": 1.425593,
+      "catboost_contexto_on": 1.483827,
+      "catboost_contexto_off_cal": 3.052965,
+      "catboost_contexto_on_cal": 3.073471
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 126182,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 0.134746,
+      "catboost_contexto_on": 0.020142,
+      "catboost_contexto_off_cal": 1.762119,
+      "catboost_contexto_on_cal": 1.609786
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 127871,
+      "posicao": "ATA",
+      "real": 2.0,
+      "catboost_contexto_off": 1.526213,
+      "catboost_contexto_on": 1.198595,
+      "catboost_contexto_off_cal": 4.733938,
+      "catboost_contexto_on_cal": 4.438666
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 128431,
+      "posicao": "MEI",
+      "real": 5.2,
+      "catboost_contexto_off": 0.356085,
+      "catboost_contexto_on": 0.362957,
+      "catboost_contexto_off_cal": 1.983457,
+      "catboost_contexto_on_cal": 1.952601
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 129663,
+      "posicao": "ATA",
+      "real": -0.1,
+      "catboost_contexto_off": 0.005845,
+      "catboost_contexto_on": 0.000831,
+      "catboost_contexto_off_cal": 3.21357,
+      "catboost_contexto_on_cal": 3.240903
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 130209,
+      "posicao": "ATA",
+      "real": 17.3,
+      "catboost_contexto_off": 1.696149,
+      "catboost_contexto_on": 1.509313,
+      "catboost_contexto_off_cal": 4.903874,
+      "catboost_contexto_on_cal": 4.749385
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 130307,
+      "posicao": "ZAG",
+      "real": -1.8,
+      "catboost_contexto_off": 2.340126,
+      "catboost_contexto_on": 2.664632,
+      "catboost_contexto_off_cal": 4.855333,
+      "catboost_contexto_on_cal": 5.14646
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 132412,
+      "posicao": "LAT",
+      "real": 5.0,
+      "catboost_contexto_off": 1.210827,
+      "catboost_contexto_on": 1.26477,
+      "catboost_contexto_off_cal": 3.88637,
+      "catboost_contexto_on_cal": 3.98424
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 133543,
+      "posicao": "ATA",
+      "real": 0.0,
+      "catboost_contexto_off": 0.249913,
+      "catboost_contexto_on": 0.19706,
+      "catboost_contexto_off_cal": 3.457638,
+      "catboost_contexto_on_cal": 3.437131
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 136955,
+      "posicao": "ATA",
+      "real": 0.8,
+      "catboost_contexto_off": 0.075026,
+      "catboost_contexto_on": 0.048942,
+      "catboost_contexto_off_cal": 3.282751,
+      "catboost_contexto_on_cal": 3.289014
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 138941,
+      "posicao": "ATA",
+      "real": 11.3,
+      "catboost_contexto_off": -0.18905,
+      "catboost_contexto_on": -0.188246,
+      "catboost_contexto_off_cal": 3.018675,
+      "catboost_contexto_on_cal": 3.051825
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 140492,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.27448,
+      "catboost_contexto_on": 1.549988,
+      "catboost_contexto_off_cal": 3.789687,
+      "catboost_contexto_on_cal": 4.031816
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 141131,
+      "posicao": "ZAG",
+      "real": 2.4,
+      "catboost_contexto_off": 1.201254,
+      "catboost_contexto_on": 1.351267,
+      "catboost_contexto_off_cal": 3.716462,
+      "catboost_contexto_on_cal": 3.833094
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 141339,
+      "posicao": "ATA",
+      "real": 1.5,
+      "catboost_contexto_off": 0.022592,
+      "catboost_contexto_on": 0.227357,
+      "catboost_contexto_off_cal": 3.230317,
+      "catboost_contexto_on_cal": 3.467428
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 141344,
+      "posicao": "MEI",
+      "real": 0.0,
+      "catboost_contexto_off": 1.555324,
+      "catboost_contexto_on": 1.574986,
+      "catboost_contexto_off_cal": 3.182697,
+      "catboost_contexto_on_cal": 3.16463
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 141400,
+      "posicao": "MEI",
+      "real": -0.6,
+      "catboost_contexto_off": 1.650046,
+      "catboost_contexto_on": 1.751442,
+      "catboost_contexto_off_cal": 3.277419,
+      "catboost_contexto_on_cal": 3.341086
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 141754,
+      "posicao": "MEI",
+      "real": 7.4,
+      "catboost_contexto_off": 1.654128,
+      "catboost_contexto_on": 1.621107,
+      "catboost_contexto_off_cal": 3.281501,
+      "catboost_contexto_on_cal": 3.210752
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 141776,
+      "posicao": "MEI",
+      "real": 0.4,
+      "catboost_contexto_off": 2.500703,
+      "catboost_contexto_on": 1.827535,
+      "catboost_contexto_off_cal": 4.128076,
+      "catboost_contexto_on_cal": 3.41718
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 142004,
+      "posicao": "ATA",
+      "real": 9.5,
+      "catboost_contexto_off": 1.767182,
+      "catboost_contexto_on": 0.991935,
+      "catboost_contexto_off_cal": 4.974907,
+      "catboost_contexto_on_cal": 4.232007
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 142086,
+      "posicao": "ATA",
+      "real": 3.4,
+      "catboost_contexto_off": 0.110927,
+      "catboost_contexto_on": 0.109068,
+      "catboost_contexto_off_cal": 3.318652,
+      "catboost_contexto_on_cal": 3.349139
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 142890,
+      "posicao": "MEI",
+      "real": 4.3,
+      "catboost_contexto_off": 1.69771,
+      "catboost_contexto_on": 1.703575,
+      "catboost_contexto_off_cal": 3.325083,
+      "catboost_contexto_on_cal": 3.293219
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 143153,
+      "posicao": "ATA",
+      "real": 2.2,
+      "catboost_contexto_off": 2.523909,
+      "catboost_contexto_on": 2.664103,
+      "catboost_contexto_off_cal": 5.731634,
+      "catboost_contexto_on_cal": 5.904174
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 144255,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.084757,
+      "catboost_contexto_on": 1.185288,
+      "catboost_contexto_off_cal": 3.599964,
+      "catboost_contexto_on_cal": 3.667116
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 146430,
+      "posicao": "ZAG",
+      "real": 0.0,
+      "catboost_contexto_off": 1.162475,
+      "catboost_contexto_on": 1.277961,
+      "catboost_contexto_off_cal": 3.677683,
+      "catboost_contexto_on_cal": 3.759789
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 147089,
+      "posicao": "ATA",
+      "real": 2.0,
+      "catboost_contexto_off": 0.216562,
+      "catboost_contexto_on": 0.177664,
+      "catboost_contexto_off_cal": 3.424287,
+      "catboost_contexto_on_cal": 3.417736
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 147202,
+      "posicao": "ATA",
+      "real": 1.4,
+      "catboost_contexto_off": -0.003882,
+      "catboost_contexto_on": 0.085595,
+      "catboost_contexto_off_cal": 3.203843,
+      "catboost_contexto_on_cal": 3.325667
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 148125,
+      "posicao": "LAT",
+      "real": -0.6,
+      "catboost_contexto_off": 1.49816,
+      "catboost_contexto_on": 1.608193,
+      "catboost_contexto_off_cal": 4.173703,
+      "catboost_contexto_on_cal": 4.327663
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 149994,
+      "posicao": "ATA",
+      "real": 1.5,
+      "catboost_contexto_off": 0.047384,
+      "catboost_contexto_on": 0.020246,
+      "catboost_contexto_off_cal": 3.255109,
+      "catboost_contexto_on_cal": 3.260317
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 150251,
+      "posicao": "ATA",
+      "real": 2.3,
+      "catboost_contexto_off": 0.394078,
+      "catboost_contexto_on": 0.375082,
+      "catboost_contexto_off_cal": 3.601803,
+      "catboost_contexto_on_cal": 3.615153
+    },
+    {
+      "rodada": 37,
+      "atleta_id": 151120,
+      "posicao": "ATA",
+      "real": 2.3,
+      "catboost_contexto_off": -0.159731,
+      "catboost_contexto_on": 0.02698,
+      "catboost_contexto_off_cal": 3.047994,
+      "catboost_contexto_on_cal": 3.267051
     }
   ]
 }
