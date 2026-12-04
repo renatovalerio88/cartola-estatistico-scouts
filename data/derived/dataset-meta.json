@@ -1,8 +1,8 @@
 {
-  "linhas": 10814,
+  "linhas": 10190,
   "rodada_min": 2,
-  "rodada_max": 38,
-  "jogadores": 709,
+  "rodada_max": 37,
+  "jogadores": 668,
   "colunas": [
     "rodada",
     "atleta_id",
@@ -263,7 +263,9 @@
     "PP_cond_media5",
     "PP_cond_ewma"
   ],
-  "rodadas_nao_resolvidas_excluidas": [],
+  "rodadas_nao_resolvidas_excluidas": [
+    38
+  ],
   "criterio_rodada_resolvida": "pontuados.json não vazio e todos os jogos da rodada com placar_oficial_mandante/visitante disponíveis",
   "universo_amostral": "Todos os jogadores válidos presentes em jogadores.json (GOL/LAT/ZAG/MEI/ATA) das rodadas resolvidas, inclusive os que não entraram em campo; não participantes recebem target_pontos/scouts=0. Rodadas futuras/em andamento são totalmente excluídas de treino/validação até possuírem resultado final observável.",
   "anti_leakage": "Features da rodada R usam exclusivamente histórico acumulado até R-1 resolvida. Participação, pontos, scouts e placar de R só são incorporados depois de congelar todas as linhas de R. Rodadas não resolvidas não geram targets zero e não alteram o histórico. Taxas, sequências e janelas de participação são calculadas exclusivamente sobre flags target_entrou de rodadas resolvidas anteriores. As features *_cond_* usam somente atuações anteriores a R em que o atleta entrou em campo. statusId/preço/média pós-rodada de jogadores.json não entram como features.",
@@ -566,11 +568,12 @@
     },
     {
       "rodada": 38,
-      "resolvida": true,
+      "resolvida": false,
       "universo_jogadores": 763,
-      "entraram_em_campo": 316,
-      "nao_entraram": 447,
-      "linhas_dataset": 624
+      "entraram_em_campo": null,
+      "nao_entraram": null,
+      "linhas_dataset": 0,
+      "motivo": "rodada sem pontuados completos e/ou sem todos os placares oficiais; excluída de treino e validação"
     }
   ]
 }

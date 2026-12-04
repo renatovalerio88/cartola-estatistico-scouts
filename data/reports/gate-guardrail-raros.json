@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-03T12:00:18.107296+00:00",
+  "gerado_em": "2026-12-04T18:18:00.283169+00:00",
   "status": "APROVADO_PARA_CANDIDATO",
   "objetivo": "Gate estatistico para decidir se o guardrail de scouts raros melhora a pontuacao total fora da amostra. Nao promove V2 nem altera producao.",
   "fonte": "data/reports/backtest-v3s-guardrail-raros-nested.json",
   "anti_leakage_aprovado": true,
-  "linhas": 8724,
+  "linhas": 8100,
   "rodadas": [
     10,
     11,
@@ -33,40 +33,39 @@
     34,
     35,
     36,
-    37,
-    38
+    37
   ],
-  "checagens_raras_inner": 632,
-  "trocas_modelo_inner": 250,
+  "checagens_raras_inner": 612,
+  "trocas_modelo_inner": 239,
   "geral": {
     "base": {
-      "n": 8724,
-      "mae": 3.081504,
-      "rmse": 4.129409,
-      "bias": 0.103401
+      "n": 8100,
+      "mae": 3.096948,
+      "rmse": 4.164941,
+      "bias": 0.006229
     },
     "guardrail": {
-      "n": 8724,
-      "mae": 3.062663,
-      "rmse": 4.066062,
-      "bias": 0.136378
+      "n": 8100,
+      "mae": 3.074263,
+      "rmse": 4.099826,
+      "bias": 0.03615
     },
-    "delta_mae_guardrail_menos_base": -0.018841
+    "delta_mae_guardrail_menos_base": -0.022685
   },
   "bootstrap_rodadas": {
     "metodo": "bootstrap em blocos por rodada",
     "n_boot": 20000,
     "seed": 20260901,
-    "delta_mae_guardrail_menos_base_media_boot": -0.018975,
+    "delta_mae_guardrail_menos_base_media_boot": -0.022727,
     "ic95": [
-      -0.034908,
-      -0.002047
+      -0.037945,
+      -0.00612
     ],
-    "prob_guardrail_melhor": 0.9863,
-    "prob_guardrail_nao_pior": 0.9863
+    "prob_guardrail_melhor": 0.9951,
+    "prob_guardrail_nao_pior": 0.9951
   },
   "vitorias_por_rodada": {
-    "base": 6,
+    "base": 5,
     "guardrail": 23,
     "empate": 0
   },
@@ -266,90 +265,83 @@
       "mae_guardrail": 3.244457,
       "delta": 0.07058,
       "vencedor": "base"
-    },
-    {
-      "rodada": 38,
-      "mae_base": 2.88103,
-      "mae_guardrail": 2.91209,
-      "delta": 0.031061,
-      "vencedor": "base"
     }
   ],
   "por_posicao": {
     "ATA": {
       "base": {
-        "n": 2442,
-        "mae": 3.334538,
-        "rmse": 4.653066,
-        "bias": 0.085989
+        "n": 2269,
+        "mae": 3.382172,
+        "rmse": 4.704138,
+        "bias": 0.003788
       },
       "guardrail": {
-        "n": 2442,
-        "mae": 3.322526,
-        "rmse": 4.565846,
-        "bias": 0.134845
+        "n": 2269,
+        "mae": 3.366002,
+        "rmse": 4.620231,
+        "bias": 0.051895
       },
-      "delta_mae_guardrail_menos_base": -0.012012
+      "delta_mae_guardrail_menos_base": -0.01617
     },
     "GOL": {
       "base": {
-        "n": 561,
-        "mae": 3.516277,
-        "rmse": 4.267792,
-        "bias": 0.104602
+        "n": 515,
+        "mae": 3.497169,
+        "rmse": 4.273354,
+        "bias": -0.10572
       },
       "guardrail": {
-        "n": 561,
-        "mae": 3.511732,
-        "rmse": 4.2665,
-        "bias": 0.1137
+        "n": 515,
+        "mae": 3.493231,
+        "rmse": 4.274222,
+        "bias": -0.095542
       },
-      "delta_mae_guardrail_menos_base": -0.004545
+      "delta_mae_guardrail_menos_base": -0.003938
     },
     "LAT": {
       "base": {
-        "n": 1428,
-        "mae": 3.379725,
-        "rmse": 4.233298,
-        "bias": 0.235829
+        "n": 1320,
+        "mae": 3.358937,
+        "rmse": 4.244427,
+        "bias": 0.109829
       },
       "guardrail": {
-        "n": 1428,
-        "mae": 3.359385,
-        "rmse": 4.189357,
-        "bias": 0.286688
+        "n": 1320,
+        "mae": 3.326765,
+        "rmse": 4.191663,
+        "bias": 0.141818
       },
-      "delta_mae_guardrail_menos_base": -0.02034
+      "delta_mae_guardrail_menos_base": -0.032172
     },
     "MEI": {
       "base": {
-        "n": 2953,
-        "mae": 2.711341,
-        "rmse": 3.751994,
-        "bias": 0.088229
+        "n": 2756,
+        "mae": 2.73608,
+        "rmse": 3.797312,
+        "bias": 0.020453
       },
       "guardrail": {
-        "n": 2953,
-        "mae": 2.671899,
-        "rmse": 3.662603,
-        "bias": 0.108613
+        "n": 2756,
+        "mae": 2.694545,
+        "rmse": 3.704131,
+        "bias": 0.041049
       },
-      "delta_mae_guardrail_menos_base": -0.039442
+      "delta_mae_guardrail_menos_base": -0.041535
     },
     "ZAG": {
       "base": {
-        "n": 1340,
-        "mae": 2.936293,
-        "rmse": 3.716669,
-        "bias": 0.026938
+        "n": 1240,
+        "mae": 2.931983,
+        "rmse": 3.743054,
+        "bias": -0.084706
       },
       "guardrail": {
-        "n": 1340,
-        "mae": 2.94602,
-        "rmse": 3.709266,
-        "bias": 0.049671
+        "n": 1240,
+        "mae": 2.941583,
+        "rmse": 3.735105,
+        "bias": -0.061338
       },
-      "delta_mae_guardrail_menos_base": 0.009727
+      "delta_mae_guardrail_menos_base": 0.0096
     }
   },
   "regressoes_posicionais_materiais": [],
