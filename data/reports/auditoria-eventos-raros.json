@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-17T16:01:21.582718+00:00",
+  "gerado_em": "2026-12-18T15:55:32.714997+00:00",
   "objetivo": "Complementar MAE/RMSE para scouts raros. MAE pode favorecer previsões quase-zero; esta auditoria mede ocorrência, calibração e discriminação sem alterar o ranking principal.",
   "protocolo": "Mesmos folds walk-forward do campeonato; P(evento>=1)=1-exp(-lambda_prevista); nenhum dado da rodada teste entra no treino.",
   "criterio_evento_raro": {
@@ -22,13 +22,13 @@
     "ewma": 8,
     "bayesian_ridge": 7,
     "poisson": 5,
+    "ridge": 5,
     "shrinkage_eb": 5,
     "hist_gradient_boosting": 4,
     "negative_binomial": 4,
-    "ridge": 4,
     "extra_trees": 3,
     "elastic_net": 2,
-    "random_forest": 2
+    "random_forest": 1
   },
   "resultados": [
     {
@@ -115,10 +115,10 @@
           "calibration_bias": -0.000938
         },
         "random_forest": {
-          "brier_evento": 0.003722,
+          "brier_evento": 0.003719,
           "average_precision": 0.003503,
-          "prob_media": 0.003042,
-          "calibration_bias": -0.00046
+          "prob_media": 0.003096,
+          "calibration_bias": -0.000407
         },
         "extra_trees": {
           "brier_evento": 0.003596,
@@ -246,10 +246,10 @@
           "calibration_bias": 0.007714
         },
         "random_forest": {
-          "brier_evento": 0.041665,
-          "average_precision": 0.070144,
-          "prob_media": 0.06154,
-          "calibration_bias": 0.020332
+          "brier_evento": 0.041886,
+          "average_precision": 0.070237,
+          "prob_media": 0.061915,
+          "calibration_bias": 0.020706
         },
         "extra_trees": {
           "brier_evento": 0.039995,
@@ -318,11 +318,11 @@
         "media3",
         "gradient_boosting",
         "ewma",
+        "random_forest",
         "ridge",
         "bayesian_ridge",
         "elastic_net",
         "negative_binomial",
-        "random_forest",
         "poisson",
         "extra_trees",
         "shrinkage_eb"
@@ -377,10 +377,10 @@
           "calibration_bias": 0.00017
         },
         "random_forest": {
-          "brier_evento": 0.045944,
-          "average_precision": 0.041733,
-          "prob_media": 0.05862,
-          "calibration_bias": 0.014224
+          "brier_evento": 0.046104,
+          "average_precision": 0.043307,
+          "prob_media": 0.063593,
+          "calibration_bias": 0.019197
         },
         "extra_trees": {
           "brier_evento": 0.044707,
@@ -508,10 +508,10 @@
           "calibration_bias": 0.00105
         },
         "random_forest": {
-          "brier_evento": 0.063806,
-          "average_precision": 0.102082,
-          "prob_media": 0.09362,
-          "calibration_bias": 0.027384
+          "brier_evento": 0.06391,
+          "average_precision": 0.099197,
+          "prob_media": 0.092641,
+          "calibration_bias": 0.026405
         },
         "extra_trees": {
           "brier_evento": 0.063593,
@@ -584,8 +584,8 @@
         "shrinkage_eb",
         "ewma",
         "extra_trees",
-        "random_forest",
         "media3",
+        "random_forest",
         "hist_gradient_boosting",
         "gradient_boosting"
       ],
@@ -639,10 +639,10 @@
           "calibration_bias": 0.021169
         },
         "random_forest": {
-          "brier_evento": 0.130061,
-          "average_precision": 0.177987,
-          "prob_media": 0.193752,
-          "calibration_bias": 0.054643
+          "brier_evento": 0.128886,
+          "average_precision": 0.170905,
+          "prob_media": 0.192638,
+          "calibration_bias": 0.053528
         },
         "extra_trees": {
           "brier_evento": 0.123743,
@@ -651,10 +651,10 @@
           "calibration_bias": 0.027754
         },
         "gradient_boosting": {
-          "brier_evento": 0.119733,
-          "average_precision": 0.167962,
-          "prob_media": 0.138664,
-          "calibration_bias": -0.000445
+          "brier_evento": 0.119749,
+          "average_precision": 0.167555,
+          "prob_media": 0.138614,
+          "calibration_bias": -0.000495
         },
         "hist_gradient_boosting": {
           "brier_evento": 0.13121,
@@ -740,10 +740,10 @@
           "calibration_bias": 0.002818
         },
         "negative_binomial": {
-          "brier_evento": 0.042344,
+          "brier_evento": 0.042178,
           "average_precision": 0.004073,
-          "prob_media": 0.052544,
-          "calibration_bias": 0.04729
+          "prob_media": 0.052411,
+          "calibration_bias": 0.047157
         },
         "ridge": {
           "brier_evento": 0.005605,
@@ -770,10 +770,10 @@
           "calibration_bias": 0.004444
         },
         "random_forest": {
-          "brier_evento": 0.005699,
-          "average_precision": 0.014888,
-          "prob_media": 0.009897,
-          "calibration_bias": 0.004643
+          "brier_evento": 0.005895,
+          "average_precision": 0.012209,
+          "prob_media": 0.01114,
+          "calibration_bias": 0.005886
         },
         "extra_trees": {
           "brier_evento": 0.005494,
@@ -901,10 +901,10 @@
           "calibration_bias": 0.01989
         },
         "random_forest": {
-          "brier_evento": 0.070952,
-          "average_precision": 0.079424,
-          "prob_media": 0.096474,
-          "calibration_bias": 0.024359
+          "brier_evento": 0.070989,
+          "average_precision": 0.079671,
+          "prob_media": 0.097278,
+          "calibration_bias": 0.025162
         },
         "extra_trees": {
           "brier_evento": 0.071287,
@@ -1032,10 +1032,10 @@
           "calibration_bias": 0.001466
         },
         "random_forest": {
-          "brier_evento": 0.017699,
-          "average_precision": 0.016131,
-          "prob_media": 0.025948,
-          "calibration_bias": 0.009936
+          "brier_evento": 0.017665,
+          "average_precision": 0.016868,
+          "prob_media": 0.026705,
+          "calibration_bias": 0.010694
         },
         "extra_trees": {
           "brier_evento": 0.017021,
@@ -1163,10 +1163,10 @@
           "calibration_bias": 0.007414
         },
         "random_forest": {
-          "brier_evento": 0.057574,
-          "average_precision": 0.088568,
-          "prob_media": 0.101362,
-          "calibration_bias": 0.045788
+          "brier_evento": 0.057021,
+          "average_precision": 0.087512,
+          "prob_media": 0.098416,
+          "calibration_bias": 0.042843
         },
         "extra_trees": {
           "brier_evento": 0.054953,
@@ -1223,8 +1223,8 @@
         "ridge",
         "negative_binomial",
         "shrinkage_eb",
-        "gradient_boosting",
         "random_forest",
+        "gradient_boosting",
         "hist_gradient_boosting",
         "extra_trees",
         "ewma",
@@ -1237,10 +1237,10 @@
         "ridge",
         "ewma",
         "negative_binomial",
+        "random_forest",
         "media3",
         "gradient_boosting",
         "extra_trees",
-        "random_forest",
         "shrinkage_eb",
         "hist_gradient_boosting"
       ],
@@ -1294,10 +1294,10 @@
           "calibration_bias": -0.007362
         },
         "random_forest": {
-          "brier_evento": 0.071315,
-          "average_precision": 0.070222,
-          "prob_media": 0.088891,
-          "calibration_bias": 0.018144
+          "brier_evento": 0.070726,
+          "average_precision": 0.07141,
+          "prob_media": 0.088304,
+          "calibration_bias": 0.017557
         },
         "extra_trees": {
           "brier_evento": 0.072894,
@@ -1363,6 +1363,7 @@
       ],
       "ranking_average_precision": [
         "ewma",
+        "random_forest",
         "negative_binomial",
         "shrinkage_eb",
         "ridge",
@@ -1372,7 +1373,6 @@
         "gradient_boosting",
         "bayesian_ridge",
         "elastic_net",
-        "random_forest",
         "hist_gradient_boosting"
       ],
       "metricas": {
@@ -1425,10 +1425,10 @@
           "calibration_bias": -0.003292
         },
         "random_forest": {
-          "brier_evento": 0.021595,
-          "average_precision": 0.016159,
-          "prob_media": 0.043171,
-          "calibration_bias": 0.025314
+          "brier_evento": 0.022309,
+          "average_precision": 0.020956,
+          "prob_media": 0.045351,
+          "calibration_bias": 0.027494
         },
         "extra_trees": {
           "brier_evento": 0.020231,
@@ -1556,10 +1556,10 @@
           "calibration_bias": -0.003445
         },
         "random_forest": {
-          "brier_evento": 0.014484,
-          "average_precision": 0.014282,
-          "prob_media": 0.016633,
-          "calibration_bias": 0.002805
+          "brier_evento": 0.014317,
+          "average_precision": 0.017023,
+          "prob_media": 0.014712,
+          "calibration_bias": 0.000884
         },
         "extra_trees": {
           "brier_evento": 0.013991,
@@ -1624,10 +1624,10 @@
         "negative_binomial"
       ],
       "ranking_average_precision": [
-        "random_forest",
         "ridge",
         "ewma",
         "extra_trees",
+        "random_forest",
         "bayesian_ridge",
         "poisson",
         "shrinkage_eb",
@@ -1670,7 +1670,7 @@
         },
         "elastic_net": {
           "brier_evento": 0.020018,
-          "average_precision": 0.017713,
+          "average_precision": 0.017712,
           "prob_media": 0.021929,
           "calibration_bias": 0.001574
         },
@@ -1687,10 +1687,10 @@
           "calibration_bias": 0.001302
         },
         "random_forest": {
-          "brier_evento": 0.021024,
-          "average_precision": 0.029676,
-          "prob_media": 0.029643,
-          "calibration_bias": 0.009288
+          "brier_evento": 0.021012,
+          "average_precision": 0.027078,
+          "prob_media": 0.029849,
+          "calibration_bias": 0.009494
         },
         "extra_trees": {
           "brier_evento": 0.020562,
@@ -1747,8 +1747,8 @@
         "extra_trees",
         "shrinkage_eb",
         "gradient_boosting",
-        "ridge",
         "random_forest",
+        "ridge",
         "hist_gradient_boosting",
         "ewma",
         "media3",
@@ -1759,10 +1759,10 @@
         "poisson",
         "ridge",
         "ewma",
+        "random_forest",
         "elastic_net",
         "extra_trees",
         "negative_binomial",
-        "random_forest",
         "hist_gradient_boosting",
         "shrinkage_eb",
         "media3",
@@ -1818,10 +1818,10 @@
           "calibration_bias": 0.004564
         },
         "random_forest": {
-          "brier_evento": 0.035402,
-          "average_precision": 0.037708,
-          "prob_media": 0.041616,
-          "calibration_bias": 0.007038
+          "brier_evento": 0.034925,
+          "average_precision": 0.041372,
+          "prob_media": 0.03876,
+          "calibration_bias": 0.004181
         },
         "extra_trees": {
           "brier_evento": 0.034342,
@@ -1891,9 +1891,9 @@
         "media3",
         "bayesian_ridge",
         "shrinkage_eb",
+        "random_forest",
         "poisson",
         "extra_trees",
-        "random_forest",
         "hist_gradient_boosting",
         "negative_binomial",
         "elastic_net",
@@ -1949,10 +1949,10 @@
           "calibration_bias": 0.023247
         },
         "random_forest": {
-          "brier_evento": 0.130794,
-          "average_precision": 0.161559,
-          "prob_media": 0.179889,
-          "calibration_bias": 0.036345
+          "brier_evento": 0.131393,
+          "average_precision": 0.167572,
+          "prob_media": 0.188115,
+          "calibration_bias": 0.044571
         },
         "extra_trees": {
           "brier_evento": 0.128028,
@@ -1961,10 +1961,10 @@
           "calibration_bias": 0.017762
         },
         "gradient_boosting": {
-          "brier_evento": 0.125755,
-          "average_precision": 0.174178,
-          "prob_media": 0.108828,
-          "calibration_bias": -0.034716
+          "brier_evento": 0.125782,
+          "average_precision": 0.174079,
+          "prob_media": 0.108782,
+          "calibration_bias": -0.034762
         },
         "hist_gradient_boosting": {
           "brier_evento": 0.135454,
@@ -2080,10 +2080,10 @@
           "calibration_bias": -0.010597
         },
         "random_forest": {
-          "brier_evento": 0.092435,
-          "average_precision": 0.10308,
-          "prob_media": 0.115368,
-          "calibration_bias": 0.020754
+          "brier_evento": 0.091681,
+          "average_precision": 0.103415,
+          "prob_media": 0.1141,
+          "calibration_bias": 0.019485
         },
         "extra_trees": {
           "brier_evento": 0.09033,
@@ -2181,10 +2181,10 @@
           "calibration_bias": 0.001241
         },
         "negative_binomial": {
-          "brier_evento": 0.00827,
+          "brier_evento": 0.008268,
           "average_precision": 0.002277,
-          "prob_media": 0.011208,
-          "calibration_bias": 0.009148
+          "prob_media": 0.011197,
+          "calibration_bias": 0.009137
         },
         "ridge": {
           "brier_evento": 0.002099,
@@ -2211,10 +2211,10 @@
           "calibration_bias": 0.002138
         },
         "random_forest": {
-          "brier_evento": 0.003365,
+          "brier_evento": 0.003684,
           "average_precision": 0.00206,
-          "prob_media": 0.01683,
-          "calibration_bias": 0.014769
+          "prob_media": 0.018534,
+          "calibration_bias": 0.016474
         },
         "extra_trees": {
           "brier_evento": 0.002722,
@@ -2342,10 +2342,10 @@
           "calibration_bias": -0.001423
         },
         "random_forest": {
-          "brier_evento": 0.001474,
+          "brier_evento": 0.001476,
           "average_precision": 0.001456,
-          "prob_media": 0.000156,
-          "calibration_bias": -0.0013
+          "prob_media": 0.000172,
+          "calibration_bias": -0.001284
         },
         "extra_trees": {
           "brier_evento": 0.001459,
@@ -2412,10 +2412,10 @@
       "ranking_average_precision": [
         "bayesian_ridge",
         "extra_trees",
-        "random_forest",
         "poisson",
         "ewma",
         "ridge",
+        "random_forest",
         "shrinkage_eb",
         "elastic_net",
         "gradient_boosting",
@@ -2473,10 +2473,10 @@
           "calibration_bias": 0.000206
         },
         "random_forest": {
-          "brier_evento": 0.004823,
-          "average_precision": 0.006026,
-          "prob_media": 0.006451,
-          "calibration_bias": 0.001928
+          "brier_evento": 0.004831,
+          "average_precision": 0.005172,
+          "prob_media": 0.00602,
+          "calibration_bias": 0.001496
         },
         "extra_trees": {
           "brier_evento": 0.004569,
@@ -2544,9 +2544,9 @@
         "poisson",
         "bayesian_ridge",
         "elastic_net",
+        "random_forest",
         "hist_gradient_boosting",
         "ridge",
-        "random_forest",
         "extra_trees",
         "ewma",
         "negative_binomial",
@@ -2604,10 +2604,10 @@
           "calibration_bias": 0.003735
         },
         "random_forest": {
-          "brier_evento": 0.014932,
-          "average_precision": 0.021784,
-          "prob_media": 0.026146,
-          "calibration_bias": 0.012633
+          "brier_evento": 0.01515,
+          "average_precision": 0.02747,
+          "prob_media": 0.028153,
+          "calibration_bias": 0.01464
         },
         "extra_trees": {
           "brier_evento": 0.01398,
@@ -2664,8 +2664,8 @@
         "shrinkage_eb",
         "ridge",
         "negative_binomial",
-        "extra_trees",
         "random_forest",
+        "extra_trees",
         "hist_gradient_boosting",
         "gradient_boosting",
         "ewma",
@@ -2679,8 +2679,8 @@
         "poisson",
         "elastic_net",
         "negative_binomial",
-        "hist_gradient_boosting",
         "random_forest",
+        "hist_gradient_boosting",
         "media3",
         "extra_trees",
         "gradient_boosting"
@@ -2735,10 +2735,10 @@
           "calibration_bias": -0.017946
         },
         "random_forest": {
-          "brier_evento": 0.072581,
-          "average_precision": 0.094552,
-          "prob_media": 0.088312,
-          "calibration_bias": 0.014136
+          "brier_evento": 0.071595,
+          "average_precision": 0.103398,
+          "prob_media": 0.083969,
+          "calibration_bias": 0.009793
         },
         "extra_trees": {
           "brier_evento": 0.072308,
@@ -2804,10 +2804,10 @@
       ],
       "ranking_average_precision": [
         "ewma",
-        "random_forest",
         "extra_trees",
         "shrinkage_eb",
         "media3",
+        "random_forest",
         "hist_gradient_boosting",
         "gradient_boosting",
         "elastic_net",
@@ -2866,10 +2866,10 @@
           "calibration_bias": 0.000791
         },
         "random_forest": {
-          "brier_evento": 0.039577,
-          "average_precision": 0.044458,
-          "prob_media": 0.058985,
-          "calibration_bias": 0.022595
+          "brier_evento": 0.039612,
+          "average_precision": 0.041752,
+          "prob_media": 0.059047,
+          "calibration_bias": 0.022657
         },
         "extra_trees": {
           "brier_evento": 0.037349,
@@ -2997,10 +2997,10 @@
           "calibration_bias": 0.004066
         },
         "random_forest": {
-          "brier_evento": 0.040587,
-          "average_precision": 0.048493,
-          "prob_media": 0.056361,
-          "calibration_bias": 0.017265
+          "brier_evento": 0.040635,
+          "average_precision": 0.05037,
+          "prob_media": 0.054229,
+          "calibration_bias": 0.015133
         },
         "extra_trees": {
           "brier_evento": 0.038963,
@@ -3058,8 +3058,8 @@
         "hist_gradient_boosting",
         "bayesian_ridge",
         "elastic_net",
-        "random_forest",
         "ridge",
+        "random_forest",
         "ewma",
         "media3",
         "negative_binomial"
@@ -3070,8 +3070,8 @@
         "elastic_net",
         "negative_binomial",
         "extra_trees",
-        "hist_gradient_boosting",
         "random_forest",
+        "hist_gradient_boosting",
         "shrinkage_eb",
         "ewma",
         "poisson",
@@ -3128,10 +3128,10 @@
           "calibration_bias": 0.000164
         },
         "random_forest": {
-          "brier_evento": 0.015607,
-          "average_precision": 0.020837,
-          "prob_media": 0.030027,
-          "calibration_bias": 0.016017
+          "brier_evento": 0.016554,
+          "average_precision": 0.025079,
+          "prob_media": 0.037256,
+          "calibration_bias": 0.023245
         },
         "extra_trees": {
           "brier_evento": 0.014731,
@@ -3259,10 +3259,10 @@
           "calibration_bias": 0.00371
         },
         "random_forest": {
-          "brier_evento": 0.012987,
-          "average_precision": 0.012828,
-          "prob_media": 0.013863,
-          "calibration_bias": 0.001604
+          "brier_evento": 0.013034,
+          "average_precision": 0.012498,
+          "prob_media": 0.014193,
+          "calibration_bias": 0.001934
         },
         "extra_trees": {
           "brier_evento": 0.012707,
@@ -3319,9 +3319,9 @@
         "gradient_boosting",
         "ridge",
         "extra_trees",
+        "random_forest",
         "shrinkage_eb",
         "hist_gradient_boosting",
-        "random_forest",
         "ewma",
         "media3",
         "negative_binomial"
@@ -3390,10 +3390,10 @@
           "calibration_bias": -0.003589
         },
         "random_forest": {
-          "brier_evento": 0.005061,
+          "brier_evento": 0.00495,
           "average_precision": 0.004808,
-          "prob_media": 0.003563,
-          "calibration_bias": -0.001245
+          "prob_media": 0.002637,
+          "calibration_bias": -0.00217
         },
         "extra_trees": {
           "brier_evento": 0.004871,
@@ -3521,10 +3521,10 @@
           "calibration_bias": -0.004808
         },
         "random_forest": {
-          "brier_evento": 0.015198,
-          "average_precision": 0.015302,
-          "prob_media": 0.017791,
-          "calibration_bias": 0.003235
+          "brier_evento": 0.015154,
+          "average_precision": 0.01544,
+          "prob_media": 0.017266,
+          "calibration_bias": 0.00271
         },
         "extra_trees": {
           "brier_evento": 0.014768,
@@ -3583,10 +3583,10 @@
         "shrinkage_eb",
         "hist_gradient_boosting",
         "negative_binomial",
-        "random_forest",
         "ewma",
         "media3",
-        "extra_trees"
+        "extra_trees",
+        "random_forest"
       ],
       "ranking_average_precision": [
         "hist_gradient_boosting",
@@ -3597,10 +3597,10 @@
         "elastic_net",
         "shrinkage_eb",
         "gradient_boosting",
-        "random_forest",
         "ewma",
         "media3",
-        "extra_trees"
+        "extra_trees",
+        "random_forest"
       ],
       "metricas": {
         "media3": {
@@ -3652,10 +3652,10 @@
           "calibration_bias": -0.00051
         },
         "random_forest": {
-          "brier_evento": 0.00071,
+          "brier_evento": 0.000796,
           "average_precision": 0.000646,
-          "prob_media": 0.00182,
-          "calibration_bias": 0.001173
+          "prob_media": 0.002798,
+          "calibration_bias": 0.002152
         },
         "extra_trees": {
           "brier_evento": 0.000729,
@@ -3724,9 +3724,9 @@
         "hist_gradient_boosting",
         "negative_binomial",
         "ridge",
-        "random_forest",
         "bayesian_ridge",
         "elastic_net",
+        "random_forest",
         "extra_trees",
         "gradient_boosting",
         "ewma",
@@ -3754,9 +3754,9 @@
         },
         "negative_binomial": {
           "brier_evento": 0.015981,
-          "average_precision": 0.011898,
+          "average_precision": 0.011899,
           "prob_media": 0.036557,
-          "calibration_bias": 0.026942
+          "calibration_bias": 0.026941
         },
         "ridge": {
           "brier_evento": 0.009935,
@@ -3783,10 +3783,10 @@
           "calibration_bias": 0.000594
         },
         "random_forest": {
-          "brier_evento": 0.011118,
-          "average_precision": 0.011875,
-          "prob_media": 0.022094,
-          "calibration_bias": 0.012478
+          "brier_evento": 0.011205,
+          "average_precision": 0.010924,
+          "prob_media": 0.022886,
+          "calibration_bias": 0.013271
         },
         "extra_trees": {
           "brier_evento": 0.010289,
@@ -3858,11 +3858,11 @@
         "negative_binomial",
         "elastic_net",
         "shrinkage_eb",
-        "random_forest",
         "gradient_boosting",
         "media3",
         "ewma",
-        "extra_trees"
+        "extra_trees",
+        "random_forest"
       ],
       "metricas": {
         "media3": {
@@ -3914,10 +3914,10 @@
           "calibration_bias": 0.00776
         },
         "random_forest": {
-          "brier_evento": 0.01376,
-          "average_precision": 0.012471,
-          "prob_media": 0.026632,
-          "calibration_bias": 0.014259
+          "brier_evento": 0.013706,
+          "average_precision": 0.011339,
+          "prob_media": 0.027285,
+          "calibration_bias": 0.014913
         },
         "extra_trees": {
           "brier_evento": 0.013037,
@@ -3984,8 +3984,8 @@
       "ranking_average_precision": [
         "negative_binomial",
         "shrinkage_eb",
-        "bayesian_ridge",
         "random_forest",
+        "bayesian_ridge",
         "poisson",
         "extra_trees",
         "ridge",
@@ -4045,10 +4045,10 @@
           "calibration_bias": 0.002523
         },
         "random_forest": {
-          "brier_evento": 0.008011,
-          "average_precision": 0.011127,
-          "prob_media": 0.016253,
-          "calibration_bias": 0.008822
+          "brier_evento": 0.008121,
+          "average_precision": 0.011563,
+          "prob_media": 0.017777,
+          "calibration_bias": 0.010346
         },
         "extra_trees": {
           "brier_evento": 0.007702,
@@ -4176,10 +4176,10 @@
           "calibration_bias": 0.000143
         },
         "random_forest": {
-          "brier_evento": 0.004638,
-          "average_precision": 0.006284,
-          "prob_media": 0.006257,
-          "calibration_bias": 0.001885
+          "brier_evento": 0.004624,
+          "average_precision": 0.005853,
+          "prob_media": 0.005829,
+          "calibration_bias": 0.001457
         },
         "extra_trees": {
           "brier_evento": 0.0044,
@@ -4251,9 +4251,9 @@
         "elastic_net",
         "bayesian_ridge",
         "extra_trees",
+        "random_forest",
         "gradient_boosting",
         "media3",
-        "random_forest",
         "shrinkage_eb",
         "ewma"
       ],
@@ -4307,10 +4307,10 @@
           "calibration_bias": 0.042108
         },
         "random_forest": {
-          "brier_evento": 0.063284,
-          "average_precision": 0.058798,
-          "prob_media": 0.092688,
-          "calibration_bias": 0.033143
+          "brier_evento": 0.063069,
+          "average_precision": 0.059652,
+          "prob_media": 0.092847,
+          "calibration_bias": 0.033303
         },
         "extra_trees": {
           "brier_evento": 0.060031,
@@ -4378,9 +4378,9 @@
         "bayesian_ridge",
         "poisson",
         "shrinkage_eb",
-        "random_forest",
         "ewma",
         "extra_trees",
+        "random_forest",
         "gradient_boosting",
         "elastic_net",
         "media3",
@@ -4438,10 +4438,10 @@
           "calibration_bias": -0.007808
         },
         "random_forest": {
-          "brier_evento": 0.129946,
-          "average_precision": 0.175488,
-          "prob_media": 0.154573,
-          "calibration_bias": 0.005623
+          "brier_evento": 0.129864,
+          "average_precision": 0.173749,
+          "prob_media": 0.155519,
+          "calibration_bias": 0.006569
         },
         "extra_trees": {
           "brier_evento": 0.131414,
@@ -4450,10 +4450,10 @@
           "calibration_bias": -0.013562
         },
         "gradient_boosting": {
-          "brier_evento": 0.127672,
-          "average_precision": 0.173494,
-          "prob_media": 0.125428,
-          "calibration_bias": -0.023522
+          "brier_evento": 0.127677,
+          "average_precision": 0.173418,
+          "prob_media": 0.125423,
+          "calibration_bias": -0.023527
         },
         "hist_gradient_boosting": {
           "brier_evento": 0.134693,
@@ -4498,8 +4498,8 @@
         "gradient_boosting",
         "extra_trees",
         "elastic_net",
-        "ridge",
         "random_forest",
+        "ridge",
         "hist_gradient_boosting",
         "ewma",
         "media3",
@@ -4569,10 +4569,10 @@
           "calibration_bias": 0.020388
         },
         "random_forest": {
-          "brier_evento": 0.108532,
-          "average_precision": 0.116671,
-          "prob_media": 0.140383,
-          "calibration_bias": 0.02671
+          "brier_evento": 0.10754,
+          "average_precision": 0.117842,
+          "prob_media": 0.137916,
+          "calibration_bias": 0.024243
         },
         "extra_trees": {
           "brier_evento": 0.105364,
@@ -4581,10 +4581,10 @@
           "calibration_bias": 0.01132
         },
         "gradient_boosting": {
-          "brier_evento": 0.103968,
-          "average_precision": 0.126622,
-          "prob_media": 0.092399,
-          "calibration_bias": -0.021273
+          "brier_evento": 0.103977,
+          "average_precision": 0.126669,
+          "prob_media": 0.092418,
+          "calibration_bias": -0.021255
         },
         "hist_gradient_boosting": {
           "brier_evento": 0.111206,
@@ -4631,9 +4631,9 @@
         "shrinkage_eb",
         "extra_trees",
         "hist_gradient_boosting",
+        "random_forest",
         "ewma",
         "media3",
-        "random_forest",
         "negative_binomial"
       ],
       "ranking_average_precision": [
@@ -4643,9 +4643,9 @@
         "gradient_boosting",
         "extra_trees",
         "hist_gradient_boosting",
+        "random_forest",
         "ewma",
         "media3",
-        "random_forest",
         "negative_binomial",
         "elastic_net",
         "shrinkage_eb"
@@ -4700,10 +4700,10 @@
           "calibration_bias": -0.000814
         },
         "random_forest": {
-          "brier_evento": 0.004295,
+          "brier_evento": 0.004097,
           "average_precision": 0.003503,
-          "prob_media": 0.008836,
-          "calibration_bias": 0.005334
+          "prob_media": 0.007713,
+          "calibration_bias": 0.00421
         },
         "extra_trees": {
           "brier_evento": 0.003803,
@@ -4762,8 +4762,8 @@
         "shrinkage_eb",
         "extra_trees",
         "hist_gradient_boosting",
-        "ewma",
         "random_forest",
+        "ewma",
         "media3",
         "negative_binomial"
       ],
@@ -4831,10 +4831,10 @@
           "calibration_bias": 0.015892
         },
         "random_forest": {
-          "brier_evento": 0.007365,
-          "average_precision": 0.004892,
-          "prob_media": 0.020934,
-          "calibration_bias": 0.01568
+          "brier_evento": 0.007046,
+          "average_precision": 0.00477,
+          "prob_media": 0.020237,
+          "calibration_bias": 0.014983
         },
         "extra_trees": {
           "brier_evento": 0.006106,
@@ -4962,10 +4962,10 @@
           "calibration_bias": 0.000101
         },
         "random_forest": {
-          "brier_evento": 0.01125,
-          "average_precision": 0.016183,
-          "prob_media": 0.02222,
-          "calibration_bias": 0.011917
+          "brier_evento": 0.011192,
+          "average_precision": 0.015325,
+          "prob_media": 0.022646,
+          "calibration_bias": 0.012344
         },
         "extra_trees": {
           "brier_evento": 0.010779,
@@ -5063,10 +5063,10 @@
           "calibration_bias": -0.000456
         },
         "negative_binomial": {
-          "brier_evento": 0.019331,
+          "brier_evento": 0.019422,
           "average_precision": 0.014707,
-          "prob_media": 0.023976,
-          "calibration_bias": 0.010148
+          "prob_media": 0.024079,
+          "calibration_bias": 0.010251
         },
         "ridge": {
           "brier_evento": 0.014006,
@@ -5093,10 +5093,10 @@
           "calibration_bias": 0.000857
         },
         "random_forest": {
-          "brier_evento": 0.014909,
-          "average_precision": 0.020105,
-          "prob_media": 0.023631,
-          "calibration_bias": 0.009803
+          "brier_evento": 0.015069,
+          "average_precision": 0.020071,
+          "prob_media": 0.025263,
+          "calibration_bias": 0.011435
         },
         "extra_trees": {
           "brier_evento": 0.014186,
@@ -5164,13 +5164,13 @@
         "ridge",
         "negative_binomial",
         "extra_trees",
-        "random_forest",
         "gradient_boosting",
         "ewma",
         "media3",
         "shrinkage_eb",
         "elastic_net",
         "hist_gradient_boosting",
+        "random_forest",
         "poisson",
         "bayesian_ridge"
       ],
@@ -5224,10 +5224,10 @@
           "calibration_bias": -0.003703
         },
         "random_forest": {
-          "brier_evento": 0.008193,
-          "average_precision": 0.008161,
-          "prob_media": 0.00456,
-          "calibration_bias": -0.003518
+          "brier_evento": 0.008191,
+          "average_precision": 0.007732,
+          "prob_media": 0.004338,
+          "calibration_bias": -0.003739
         },
         "extra_trees": {
           "brier_evento": 0.00811,
@@ -5355,10 +5355,10 @@
           "calibration_bias": -0.000646
         },
         "random_forest": {
-          "brier_evento": 0.002081,
-          "average_precision": 0.00295,
-          "prob_media": 0.001946,
-          "calibration_bias": -4.2e-05
+          "brier_evento": 0.002106,
+          "average_precision": 0.003459,
+          "prob_media": 0.002351,
+          "calibration_bias": 0.000363
         },
         "extra_trees": {
           "brier_evento": 0.001983,
@@ -5486,10 +5486,10 @@
           "calibration_bias": -0.001211
         },
         "random_forest": {
-          "brier_evento": 0.002131,
+          "brier_evento": 0.002128,
           "average_precision": 0.00206,
-          "prob_media": 0.000866,
-          "calibration_bias": -0.001194
+          "prob_media": 0.000995,
+          "calibration_bias": -0.001066
         },
         "extra_trees": {
           "brier_evento": 0.002092,
@@ -5617,10 +5617,10 @@
           "calibration_bias": -0.000372
         },
         "random_forest": {
-          "brier_evento": 0.000928,
+          "brier_evento": 0.000924,
           "average_precision": 0.000646,
-          "prob_media": 0.003105,
-          "calibration_bias": 0.002459
+          "prob_media": 0.003101,
+          "calibration_bias": 0.002455
         },
         "extra_trees": {
           "brier_evento": 0.000787,
@@ -5748,10 +5748,10 @@
           "calibration_bias": 0.002515
         },
         "random_forest": {
-          "brier_evento": 0.003453,
-          "average_precision": 0.010287,
-          "prob_media": 0.006977,
-          "calibration_bias": 0.003798
+          "brier_evento": 0.003519,
+          "average_precision": 0.010037,
+          "prob_media": 0.007772,
+          "calibration_bias": 0.004592
         },
         "extra_trees": {
           "brier_evento": 0.003304,
